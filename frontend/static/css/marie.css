@@ -138,7 +138,7 @@ td { font-family: var(--schrift-text); }
 
 /* Logo */
 .logo img { display: block; width: min(40rem, 85vw); height: auto; }
-.logo--klein img { width: 22rem; }
+.logo--klein img { width: 28rem; }
 
 /* Hinweis bei unvollständiger Auswahl */
 .meldung { margin: 0; color: var(--marie-blau); font-family: var(--schrift-text); }

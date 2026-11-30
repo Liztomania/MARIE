@@ -32,7 +32,7 @@
           <p>
             {% if beleg.startswith('http') %}
               {% set teile = beleg.split(' ', 1) %}
-              <a href="{{ teile[0] }}">Quelle öffnen</a>{% if teile|length > 1 %} {{ teile[1] }}{% endif %}
+              <a href="{{ teile[0] }}" target="_blank" rel="noopener">Quelle öffnen</a>{% if teile|length > 1 %} {{ teile[1] }}{% endif %}
             {% else %}
               {{ beleg }}
             {% endif %}
