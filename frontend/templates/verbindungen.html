@@ -13,6 +13,7 @@
 <main class="dashboard">
   <section class="panel panel--netzwerk">
     <h2>Netzwerk</h2>
+    <p><a class="knopf" href="{{ url_for('netzwerk', person_a=person_a, person_b=person_b) }}">Netzwerk ansehen</a></p>
     {% if beziehungen %}
     {% if not direkt %}
     <p class="hinweis">Keine direkte Verbindung. So sind {{ name_a }} und {{ name_b }} über andere Personen verbunden:</p>

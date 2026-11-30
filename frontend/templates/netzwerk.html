@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block titel %}MARIE – Netzwerk {{ name_a }} und {{ name_b }}{% endblock %}
+{% block inhalt %}
+<header class="kopf kopf--netzwerk">
+  <a class="logo logo--klein" href="{{ url_for('start') }}">
+    <img src="{{ url_for('static', filename='img/marie-logo.svg') }}" alt="MARIE – Meeting Artists in Research and Interdisciplinary Education">
+  </a>
+  <a class="knopf knopf--rahmen" href="{{ url_for('verbindungen', person_a=person_a, person_b=person_b) }}">Zurück zur Übersicht</a>
+</header>
+
+<main class="netzseite">
+  <div id="netz" class="netz" role="img" aria-label="Netzwerk der sechs Personen; {{ name_a }} und {{ name_b }} sind hervorgehoben"></div>
+
+  <aside class="info">
+    <dl>
+      <div class="zeile"><dt>Person</dt><dd>{{ name_a }}</dd></div>
+      <div class="zeile"><dt>Person</dt><dd>{{ name_b }}</dd></div>
+      <div class="zeile">
+        <dt>Verbindung</dt>
+        <dd>
+          {% if not beziehungen %}
+            Keine Verbindung gefunden.
+          {% elif direkt %}
+            Direkt
+          {% else %}
+            Über {{ zwischen | join(' und ') }}
+          {% endif %}
+        </dd>
+      </div>
+    </dl>
+
+    {% for b in beziehungen %}
+    <section class="ereignis">
+      <h2>{{ art.get(b.art, b.art) }}{% if b.jahr %}, {{ b.jahr }}{% endif %}</h2>
+      <p class="text">{{ b.ereignis }}</p>
+      <p class="quellenart">Quellenart: {% for h in b.herkunft or [] %}{{ herkunft.get(h, h) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+      <div class="belege">
+        {% for beleg in b.belege or [] %}
+        <p>
+          {% if beleg.startswith('http') %}
+            {% set teile = beleg.split(' ', 1) %}
+            <a href="{{ teile[0] }}">Quelle öffnen</a>{% if teile|length > 1 %} {{ teile[1] }}{% endif %}
+          {% else %}
+            {{ beleg }}
+          {% endif %}
+        </p>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+
+    <p class="weiter">
+      <span class="knopf knopf--aus" aria-disabled="true">Orte ansehen</span>
+      <span class="knopf knopf--aus" aria-disabled="true">Werke ansehen</span>
+    </p>
+  </aside>
+</main>
+
+<script src="{{ url_for('static', filename='js/cytoscape.min.js') }}"></script>
+<script>
+  cytoscape({
+    container: document.getElementById("netz"),
+    elements: {{ elemente | tojson }},
+    layout: { name: "circle", radius: 200, padding: 80 },
+    minZoom: 0.5,
+    maxZoom: 1,
+    userZoomingEnabled: false,
+    userPanningEnabled: false,
+    boxSelectionEnabled: false,
+    style: [
+      { selector: "node", style: {
+          "background-color": "#8e8e8e", "width": 10, "height": 10,
+          "label": "data(label)", "font-family": "Montserrat, sans-serif", "font-size": 13,
+          "color": "#6b6b6b", "text-valign": "bottom", "text-margin-y": 6 } },
+      { selector: "node.auswahl", style: {
+          "background-color": "#10059f", "width": 16, "height": 16,
+          "color": "#ffffff", "text-background-color": "#10059f", "text-background-opacity": 1,
+          "text-background-padding": 4, "text-valign": "top", "text-margin-y": -10 } },
+      { selector: "edge", style: { "line-color": "#bdbdbd", "width": 1, "curve-style": "straight" } },
+      { selector: "edge.auswahl", style: { "line-color": "#10059f", "width": 2 } }
+    ]
+  });
+</script>
+{% endblock %}

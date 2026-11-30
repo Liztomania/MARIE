@@ -1,4 +1,4 @@
-"""MARIE – Flask-Anwendung (Stufe 1: serverseitig gerendertes HTML, ohne JavaScript)."""
+"""MARIE – Flask-Anwendung."""
 from pathlib import Path
 
 from flask import Flask, render_template, request
@@ -19,12 +19,21 @@ RETURN p.id AS id, p.label AS label
 ORDER BY label
 """
 
+# Alle abgeleiteten Verbindungen zwischen den Kernpersonen (für das Netzwerk)
+KANTEN = """
+MATCH (a:E21_Person)-[:CONNECTED_WITH]->(b:E21_Person)
+WHERE (a)-[:P2_HAS_TYPE]->(:E55_Type {label: 'core person'})
+  AND (b)-[:P2_HAS_TYPE]->(:E55_Type {label: 'core person'})
+RETURN a.id AS quelle, b.id AS ziel
+"""
+
 # Direkte Verbindungen über die abgeleiteten Kanten CONNECTED_WITH
 DIREKT = """
 MATCH (a:E21_Person {id: $person_a})-[r:CONNECTED_WITH]-(b:E21_Person {id: $person_b})
 MATCH (e:Resource {uri: r.via})
 OPTIONAL MATCH (e)-[:P4_HAS_TIME_SPAN]->(t:E52_Time_Span)
-RETURN a.label AS von, b.label AS zu, e.label AS ereignis, t.year AS jahr,
+RETURN a.id AS von_id, b.id AS zu_id, a.label AS von, b.label AS zu,
+       e.label AS ereignis, r.kind AS art, t.year AS jahr,
        r.provenance AS herkunft, r.evidence AS belege
 ORDER BY jahr
 """
@@ -37,13 +46,38 @@ UNWIND range(0, length(p) - 1) AS i
 WITH i, nodes(p)[i] AS x, nodes(p)[i + 1] AS y, relationships(p)[i] AS r
 MATCH (e:Resource {uri: r.via})
 OPTIONAL MATCH (e)-[:P4_HAS_TIME_SPAN]->(t:E52_Time_Span)
-RETURN x.label AS von, y.label AS zu, e.label AS ereignis, t.year AS jahr,
+RETURN x.id AS von_id, y.id AS zu_id, x.label AS von, y.label AS zu,
+       e.label AS ereignis, r.kind AS art, t.year AS jahr,
        r.provenance AS herkunft, r.evidence AS belege
 ORDER BY i
 """
 
-# Anzeigenamen für die Herkunft der Belege
+# Anzeigenamen
 HERKUNFT = {"letter": "Brief", "literature": "Literatur", "collection": "Sammlung", "gnd": "GND"}
+ART = {"meeting": "Treffen", "exhibition": "Ausstellung", "employment": "Arbeitsverhältnis"}
+
+
+def auswahl_pruefen(person_a, person_b, personen):
+    """Gibt bei ungültiger Auswahl die Startseite mit Meldung zurück, sonst None."""
+    meldung = None
+    if not person_a or not person_b:
+        meldung = "Bitte wähle zwei Personen aus."
+    elif person_a == person_b:
+        meldung = "Bitte wähle zwei verschiedene Personen aus."
+    if meldung:
+        return render_template(
+            "start.html", personen=personen, person_a=person_a, person_b=person_b, meldung=meldung
+        )
+    return None
+
+
+def verbindungen_holen(person_a, person_b):
+    """Direkte Verbindungen; falls keine, den kürzesten Weg. Gibt (Liste, direkt) zurück."""
+    parameter = {"person_a": person_a, "person_b": person_b}
+    beziehungen = run_query(DIREKT, parameter)
+    if beziehungen:
+        return beziehungen, True
+    return run_query(WEG, parameter), False
 
 
 @app.route("/")
@@ -56,25 +90,11 @@ def verbindungen():
     person_a = request.args.get("person_a", "")
     person_b = request.args.get("person_b", "")
     personen = run_query(PERSONEN)
-    meldung = None
-    if not person_a or not person_b:
-        meldung = "Bitte wähle zwei Personen aus."
-    elif person_a == person_b:
-        meldung = "Bitte wähle zwei verschiedene Personen aus."
-    if meldung:
-        return render_template(
-            "start.html",
-            personen=personen,
-            person_a=person_a,
-            person_b=person_b,
-            meldung=meldung,
-        )
+    fehler = auswahl_pruefen(person_a, person_b, personen)
+    if fehler:
+        return fehler
     namen = {p["id"]: p["label"] for p in personen}
-    parameter = {"person_a": person_a, "person_b": person_b}
-    beziehungen = run_query(DIREKT, parameter)
-    direkt = bool(beziehungen)
-    if not direkt:
-        beziehungen = run_query(WEG, parameter)
+    beziehungen, direkt = verbindungen_holen(person_a, person_b)
     return render_template(
         "verbindungen.html",
         personen=personen,
@@ -85,6 +105,52 @@ def verbindungen():
         beziehungen=beziehungen,
         direkt=direkt,
         herkunft=HERKUNFT,
+    )
+
+
+@app.route("/netzwerk")
+def netzwerk():
+    person_a = request.args.get("person_a", "")
+    person_b = request.args.get("person_b", "")
+    personen = run_query(PERSONEN)
+    fehler = auswahl_pruefen(person_a, person_b, personen)
+    if fehler:
+        return fehler
+    namen = {p["id"]: p["label"] for p in personen}
+    beziehungen, direkt = verbindungen_holen(person_a, person_b)
+
+    # Kanten der Verbindung (blau) und Personen auf dem Weg
+    blaue_kanten = {frozenset((b["von_id"], b["zu_id"])) for b in beziehungen}
+    zwischen = [b["zu_id"] for b in beziehungen[:-1]] if not direkt else []
+
+    # Elemente für Cytoscape: Knoten und zusammengefasste Kanten
+    elemente = []
+    for p in personen:
+        klasse = "auswahl" if p["id"] in (person_a, person_b) else ""
+        elemente.append({"data": {"id": p["id"], "label": p["label"]}, "classes": klasse})
+    gesehen = set()
+    for k in run_query(KANTEN):
+        paar = frozenset((k["quelle"], k["ziel"]))
+        if paar in gesehen:
+            continue
+        gesehen.add(paar)
+        klasse = "auswahl" if paar in blaue_kanten else ""
+        elemente.append(
+            {"data": {"id": "-".join(sorted(paar)), "source": k["quelle"], "target": k["ziel"]}, "classes": klasse}
+        )
+
+    return render_template(
+        "netzwerk.html",
+        person_a=person_a,
+        person_b=person_b,
+        name_a=namen.get(person_a, person_a),
+        name_b=namen.get(person_b, person_b),
+        zwischen=[namen.get(z, z) for z in zwischen],
+        beziehungen=beziehungen,
+        direkt=direkt,
+        elemente=elemente,
+        herkunft=HERKUNFT,
+        art=ART,
     )
 
 
