@@ -52,6 +52,16 @@ RETURN x.id AS von_id, y.id AS zu_id, x.label AS von, y.label AS zu,
 ORDER BY i
 """
 
+# Lebensdaten: Geburts- und Sterbejahr über E67_Birth und E69_Death
+LEBEN = """
+MATCH (p:E21_Person) WHERE p.id IN $ids
+OPTIONAL MATCH (g:E67_Birth)-[:P98_BROUGHT_INTO_LIFE]->(p)
+OPTIONAL MATCH (g)-[:P4_HAS_TIME_SPAN]->(tg:E52_Time_Span)
+OPTIONAL MATCH (d:E69_Death)-[:P100_WAS_DEATH_OF]->(p)
+OPTIONAL MATCH (d)-[:P4_HAS_TIME_SPAN]->(td:E52_Time_Span)
+RETURN p.id AS id, tg.year AS geboren, td.year AS gestorben
+"""
+
 # Anzeigenamen
 HERKUNFT = {"letter": "Brief", "literature": "Literatur", "collection": "Sammlung", "gnd": "GND"}
 ART = {"meeting": "Treffen", "exhibition": "Ausstellung", "employment": "Arbeitsverhältnis"}
@@ -78,6 +88,18 @@ def verbindungen_holen(person_a, person_b):
     if beziehungen:
         return beziehungen, True
     return run_query(WEG, parameter), False
+
+
+def lebensdaten(zeile):
+    """Formatiert Geburts- und Sterbejahr, z. B. 1876–1907."""
+    geboren, gestorben = zeile.get("geboren"), zeile.get("gestorben")
+    if geboren and gestorben:
+        return f"{geboren}–{gestorben}"
+    if geboren:
+        return f"geb. {geboren}"
+    if gestorben:
+        return f"gest. {gestorben}"
+    return ""
 
 
 @app.route("/")
@@ -119,6 +141,8 @@ def netzwerk():
     namen = {p["id"]: p["label"] for p in personen}
     beziehungen, direkt = verbindungen_holen(person_a, person_b)
 
+    jahre = {z["id"]: lebensdaten(z) for z in run_query(LEBEN, {"ids": [person_a, person_b]})}
+
     # Kanten der Verbindung (blau) und Personen auf dem Weg
     blaue_kanten = {frozenset((b["von_id"], b["zu_id"])) for b in beziehungen}
     zwischen = [b["zu_id"] for b in beziehungen[:-1]] if not direkt else []
@@ -146,6 +170,8 @@ def netzwerk():
         name_a=namen.get(person_a, person_a),
         name_b=namen.get(person_b, person_b),
         zwischen=[namen.get(z, z) for z in zwischen],
+        jahre_a=jahre.get(person_a, ""),
+        jahre_b=jahre.get(person_b, ""),
         beziehungen=beziehungen,
         direkt=direkt,
         elemente=elemente,

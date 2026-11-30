@@ -342,4 +342,10 @@ if __name__ == "__main__":
 .ereignis p { margin: 0 0 0.4rem; }
 .quellenart { font-size: 0.8rem; color: var(--text-grau); font-family: var(--schrift-text); }
 .weiter { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+.lebensdaten { display: inline-block; margin-left: 0.5rem; padding: 0 0.4rem; border: 1px solid var(--text); font-family: var(--schrift-titel); font-size: 0.85rem; }
 .knopf--aus { background: #fff; color: var(--text-grau); border-color: var(--linie); cursor: not-allowed; }
+
+/* Lebensdaten rechtsbündig, Knöpfe einheitlich in Montserrat */
+.info dd { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; }
+.lebensdaten { margin-left: 0; white-space: nowrap; }
+.knopf { font-family: var(--schrift-titel); }

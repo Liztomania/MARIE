@@ -13,8 +13,8 @@
 
   <aside class="info">
     <dl>
-      <div class="zeile"><dt>Person</dt><dd>{{ name_a }}</dd></div>
-      <div class="zeile"><dt>Person</dt><dd>{{ name_b }}</dd></div>
+      <div class="zeile"><dt>Person</dt><dd>{{ name_a }}{% if jahre_a %} <span class="lebensdaten">{{ jahre_a }}</span>{% endif %}</dd></div>
+      <div class="zeile"><dt>Person</dt><dd>{{ name_b }}{% if jahre_b %} <span class="lebensdaten">{{ jahre_b }}</span>{% endif %}</dd></div>
       <div class="zeile">
         <dt>Verbindung</dt>
         <dd>
