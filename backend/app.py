@@ -102,6 +102,26 @@ def lebensdaten(zeile):
     return ""
 
 
+def netz_elemente(personen, person_a, person_b, beziehungen):
+    """Knoten und zusammengefasste Kanten im Cytoscape-Format; Auswahl und Verbindung als 'auswahl' markiert."""
+    blaue_kanten = {frozenset((b["von_id"], b["zu_id"])) for b in beziehungen}
+    elemente = []
+    for p in personen:
+        klasse = "auswahl" if p["id"] in (person_a, person_b) else ""
+        elemente.append({"data": {"id": p["id"], "label": p["label"]}, "classes": klasse})
+    gesehen = set()
+    for k in run_query(KANTEN):
+        paar = frozenset((k["quelle"], k["ziel"]))
+        if paar in gesehen:
+            continue
+        gesehen.add(paar)
+        klasse = "auswahl" if paar in blaue_kanten else ""
+        elemente.append(
+            {"data": {"id": "-".join(sorted(paar)), "source": k["quelle"], "target": k["ziel"]}, "classes": klasse}
+        )
+    return elemente
+
+
 @app.route("/")
 def start():
     return render_template("start.html", personen=run_query(PERSONEN), person_a="", person_b="")
@@ -124,9 +144,7 @@ def verbindungen():
         person_b=person_b,
         name_a=namen.get(person_a, person_a),
         name_b=namen.get(person_b, person_b),
-        beziehungen=beziehungen,
-        direkt=direkt,
-        herkunft=HERKUNFT,
+        elemente=netz_elemente(personen, person_a, person_b, beziehungen),
     )
 
 
@@ -143,25 +161,8 @@ def netzwerk():
 
     jahre = {z["id"]: lebensdaten(z) for z in run_query(LEBEN, {"ids": [person_a, person_b]})}
 
-    # Kanten der Verbindung (blau) und Personen auf dem Weg
-    blaue_kanten = {frozenset((b["von_id"], b["zu_id"])) for b in beziehungen}
     zwischen = [b["zu_id"] for b in beziehungen[:-1]] if not direkt else []
-
-    # Elemente für Cytoscape: Knoten und zusammengefasste Kanten
-    elemente = []
-    for p in personen:
-        klasse = "auswahl" if p["id"] in (person_a, person_b) else ""
-        elemente.append({"data": {"id": p["id"], "label": p["label"]}, "classes": klasse})
-    gesehen = set()
-    for k in run_query(KANTEN):
-        paar = frozenset((k["quelle"], k["ziel"]))
-        if paar in gesehen:
-            continue
-        gesehen.add(paar)
-        klasse = "auswahl" if paar in blaue_kanten else ""
-        elemente.append(
-            {"data": {"id": "-".join(sorted(paar)), "source": k["quelle"], "target": k["ziel"]}, "classes": klasse}
-        )
+    elemente = netz_elemente(personen, person_a, person_b, beziehungen)
 
     return render_template(
         "netzwerk.html",

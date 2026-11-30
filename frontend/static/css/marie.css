@@ -349,3 +349,14 @@ if __name__ == "__main__":
 .info dd { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; }
 .lebensdaten { margin-left: 0; white-space: nowrap; }
 .knopf { font-family: var(--schrift-titel); }
+
+/* Übersicht: ganzes Netzwerkfeld anklickbar, Vorschau, Platzhalter */
+.panel--link { position: relative; transition: background 0.15s; }
+.panel--link:hover { background: #ececec; }
+.panel--link:focus-within { outline: 2px solid var(--marie-blau); outline-offset: 3px; }
+.flaechenlink { position: absolute; inset: 0; z-index: 2; }
+.flaechenlink:focus-visible { outline: none; }
+.netz-vorschau { height: calc(100% - 2.5rem); min-height: 22rem; }
+.globus { display: block; max-width: 100%; max-height: 15rem; margin: 0 auto 0.8rem; }
+.panel--werke .hinweis { margin-top: 0.8rem; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

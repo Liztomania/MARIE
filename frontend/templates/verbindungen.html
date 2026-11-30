@@ -11,44 +11,17 @@
 </header>
 
 <main class="dashboard">
-  <section class="panel panel--netzwerk">
+  <section class="panel panel--netzwerk panel--link">
     <h2>Netzwerk</h2>
-    <p><a class="knopf" href="{{ url_for('netzwerk', person_a=person_a, person_b=person_b) }}">Netzwerk ansehen</a></p>
-    {% if beziehungen %}
-    {% if not direkt %}
-    <p class="hinweis">Keine direkte Verbindung. So sind {{ name_a }} und {{ name_b }} über andere Personen verbunden:</p>
-    {% endif %}
-    <table class="verbindungen">
-      <tr><th>Von</th><th>Zu</th><th>Ereignis</th><th>Jahr</th><th>Quellenart</th><th>Beleg</th></tr>
-      {% for b in beziehungen %}
-      <tr>
-        <td>{{ b.von }}</td>
-        <td>{{ b.zu }}</td>
-        <td>{{ b.ereignis }}</td>
-        <td>{{ b.jahr or '–' }}</td>
-        <td>{% for h in b.herkunft or [] %}{{ herkunft.get(h, h) }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
-        <td class="belege">
-          {% for beleg in b.belege or [] %}
-          <p>
-            {% if beleg.startswith('http') %}
-              {% set teile = beleg.split(' ', 1) %}
-              <a href="{{ teile[0] }}" target="_blank" rel="noopener">Quelle öffnen</a>{% if teile|length > 1 %} {{ teile[1] }}{% endif %}
-            {% else %}
-              {{ beleg }}
-            {% endif %}
-          </p>
-          {% endfor %}
-        </td>
-      </tr>
-      {% endfor %}
-    </table>
-    {% else %}
-    <p class="hinweis">Keine Verbindung gefunden.</p>
-    {% endif %}
+    <div id="netz-vorschau" class="netz-vorschau" aria-hidden="true"></div>
+    <a class="flaechenlink" href="{{ url_for('netzwerk', person_a=person_a, person_b=person_b) }}">
+      <span class="nur-vorlesen">Netzwerk von {{ name_a }} und {{ name_b }} ansehen</span>
+    </a>
   </section>
 
   <section class="panel panel--karte">
     <h2>Orte</h2>
+    <img class="globus" src="{{ url_for('static', filename='img/globus-platzhalter.png') }}" alt="">
     <p class="hinweis">Kartenansicht folgt.</p>
   </section>
 
@@ -64,6 +37,13 @@
         <figcaption>Paula Modersohn-Becker: <i>Bildnis Clara Rilke-Westhoff</i></figcaption>
       </figure>
     </div>
+    <p class="hinweis">Werkansicht folgt.</p>
   </section>
 </main>
+
+<script src="{{ url_for('static', filename='js/cytoscape.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/netz.js') }}"></script>
+<script>
+  marieNetz(document.getElementById("netz-vorschau"), {{ elemente | tojson }}, { fest: true, padding: 40, schrift: 12 });
+</script>
 {% endblock %}
