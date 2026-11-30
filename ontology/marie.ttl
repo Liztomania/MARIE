@@ -1,0 +1,900 @@
+@prefix : <http://www.semanticweb.org/elisabethpilhofer/ontologies/2026/7/untitled-ontology-5/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix marie: <https://ma-rie.eu/ontology/marie#> .
+@prefix cidoc-crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@base <http://www.semanticweb.org/elisabethpilhofer/ontologies/2026/7/untitled-ontology-5/> .
+
+<https://ma-rie.eu/ontology/marie> rdf:type owl:Ontology ;
+                                    owl:versionIRI <https://ma-rie.eu/ontology/marie/1.0> ;
+                                    owl:imports <http://www.cidoc-crm.org/cidoc-crm/7.1.3/> .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  https://ma-rie.eu/ontology/marie#evidence
+marie:evidence rdf:type owl:AnnotationProperty .
+
+
+###  https://ma-rie.eu/ontology/marie#provenance
+marie:provenance rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  https://ma-rie.eu/ontology/marie#addressed_to
+marie:addressed_to rdf:type owl:ObjectProperty ;
+                   rdfs:subPropertyOf cidoc-crm:P67_refers_to ;
+                   rdfs:domain cidoc-crm:E33_Linguistic_Object ;
+                   rdfs:range cidoc-crm:E21_Person ;
+                   rdfs:comment "Own extension: addressee of a letter. CIDOC CRM 7.1.3 has no property for this (subproperty of P67, cf. Encoding Rule 4)." .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  https://ma-rie.eu/ontology/marie#Arbeitsverhaeltnis_RMR_AR_1905
+marie:Arbeitsverhaeltnis_RMR_AR_1905 rdf:type owl:NamedIndividual ,
+                                              cidoc-crm:E7_Activity ;
+                                     cidoc-crm:P11_had_participant marie:Auguste_Rodin ,
+                                                                   marie:Rainer_Maria_Rilke ;
+                                     cidoc-crm:P2_has_type marie:Employment ;
+                                     cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1905> ;
+                                     cidoc-crm:P70i_is_documented_in marie:Brief_PMB_MB_1905-11-26 ;
+                                     cidoc-crm:P3_has_note "Zum Zeitpunkt des Briefes belegt, Dauer in der Quelle nicht angegeben." ;
+                                     rdfs:label "Arbeitsverhältnis Rilke – Rodin, 1905"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Arbeitsverhaeltnis_RMR_AR_1905 ;
+   owl:annotatedProperty cidoc-crm:P70i_is_documented_in ;
+   owl:annotatedTarget marie:Brief_PMB_MB_1905-11-26 ;
+   marie:evidence "https://projekt-gutenberg.org/authors/paula-modersohn-becker/books/briefe-und-tagebuchblaetter/chapter/18/ (Brief vom 26. November 1905, \"Rilke, als Rodins Sekretär, bekommt da nach und nach Europas Intelligenz zu sehen\")" ;
+   marie:provenance "letter"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Auguste_Rodin
+marie:Auguste_Rodin rdf:type owl:NamedIndividual ,
+                             cidoc-crm:E21_Person ;
+                    cidoc-crm:P100i_died_in marie:Tod_AR ;
+                    cidoc-crm:P2_has_type marie:Core_Person ;
+                    cidoc-crm:P67i_is_referred_to_by marie:Brief_PMB_MB_1905-11-26 ;
+                    cidoc-crm:P98i_was_born marie:Geburt_AR ;
+                    rdfs:label "Auguste Rodin" .
+
+
+###  https://ma-rie.eu/ontology/marie#Ausstellung_BH_CC_1905_Paris
+marie:Ausstellung_BH_CC_1905_Paris rdf:type owl:NamedIndividual ,
+                                            cidoc-crm:E7_Activity ;
+                                   cidoc-crm:P11_had_participant marie:Bernhard_Hoetger ,
+                                                                 marie:Camille_Claudel ;
+                                   cidoc-crm:P2_has_type marie:Exhibition ;
+                                   cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1905> ;
+                                   cidoc-crm:P70i_is_documented_in marie:Katalog_BH_CC_1905_Galerie-Blot ;
+                                   cidoc-crm:P7_took_place_at marie:Paris ;
+                                   cidoc-crm:P3_has_note "4.–16. Dezember 1905" ,
+                                                         "Galerie Eug. Blot, 5, boulevard de la Madeleine, Paris" ;
+                                   rdfs:label "Ausstellung Hoetger – Claudel, Galerie Blot, 1905"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Ausstellung_BH_CC_1905_Paris ;
+   owl:annotatedProperty cidoc-crm:P70i_is_documented_in ;
+   owl:annotatedTarget marie:Katalog_BH_CC_1905_Galerie-Blot ;
+   marie:evidence "Deseyve und Schmidt 2025, Faksimile des Ausstellungskatalogs von 1905, S. 153" ,
+                  "Deseyve und Schmidt 2025, S. 10" ;
+   marie:provenance "literature"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Begriffliche_Schoepfung_Brief_PMB_CWB_1900-01-11
+marie:Begriffliche_Schoepfung_Brief_PMB_CWB_1900-01-11 rdf:type owl:NamedIndividual ,
+                                                                cidoc-crm:E65_Creation ;
+                                                       cidoc-crm:P14_carried_out_by marie:Paula_Modersohn-Becker ;
+                                                       cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1900> ;
+                                                       cidoc-crm:P7_took_place_at marie:Paris ;
+                                                       cidoc-crm:P94_has_created marie:Brief_PMB_CWB_1900-01-11 ;
+                                                       rdfs:label "Begriffliche Schöpfung: Brief Paula Modersohn-Becker an Carl Woldemar Becker, 11. Januar 1900"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Begriffliche_Schoepfung_Brief_PMB_MB_1899-08
+marie:Begriffliche_Schoepfung_Brief_PMB_MB_1899-08 rdf:type owl:NamedIndividual ,
+                                                            cidoc-crm:E65_Creation ;
+                                                   cidoc-crm:P14_carried_out_by marie:Paula_Modersohn-Becker ;
+                                                   cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1899> ;
+                                                   cidoc-crm:P7_took_place_at marie:Worpswede ;
+                                                   cidoc-crm:P94_has_created marie:Brief_PMB_MB_1899-08 ;
+                                                   rdfs:label "Begriffliche Schöpfung: Brief Paula Modersohn-Becker an Mathilde Becker, August 1899"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Begriffliche_Schoepfung_Brief_PMB_MB_1905-11-26
+marie:Begriffliche_Schoepfung_Brief_PMB_MB_1905-11-26 rdf:type owl:NamedIndividual ,
+                                                               cidoc-crm:E65_Creation ;
+                                                      cidoc-crm:P14_carried_out_by marie:Paula_Modersohn-Becker ;
+                                                      cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1905> ;
+                                                      cidoc-crm:P7_took_place_at marie:Worpswede ;
+                                                      cidoc-crm:P94_has_created marie:Brief_PMB_MB_1905-11-26 ;
+                                                      rdfs:label "Begriffliche Schöpfung: Brief Paula Modersohn-Becker an Mathilde Becker, 26. November 1905"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Begriffliche_Schoepfung_Brief_PMB_OM_1901-01-15
+marie:Begriffliche_Schoepfung_Brief_PMB_OM_1901-01-15 rdf:type owl:NamedIndividual ,
+                                                               cidoc-crm:E65_Creation ;
+                                                      cidoc-crm:P14_carried_out_by marie:Paula_Modersohn-Becker ;
+                                                      cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1901> ;
+                                                      cidoc-crm:P7_took_place_at marie:Berlin ;
+                                                      cidoc-crm:P94_has_created marie:Brief_PMB_OM_1901-01-15 ;
+                                                      rdfs:label "Begriffliche Schöpfung: Brief Paula Modersohn-Becker an Otto Modersohn, 15. Januar 1901"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Begriffliche_Schoepfung_Brief_PMB_OM_1906-05-15
+marie:Begriffliche_Schoepfung_Brief_PMB_OM_1906-05-15 rdf:type owl:NamedIndividual ,
+                                                               cidoc-crm:E65_Creation ;
+                                                      cidoc-crm:P14_carried_out_by marie:Paula_Modersohn-Becker ;
+                                                      cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1906> ;
+                                                      cidoc-crm:P7_took_place_at marie:Paris ;
+                                                      cidoc-crm:P94_has_created marie:Brief_PMB_OM_1906-05-15 ;
+                                                      rdfs:label "Begriffliche Schöpfung: Brief Paula Modersohn-Becker an Otto Modersohn, 15. Mai 1906"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Berlin
+marie:Berlin rdf:type owl:NamedIndividual ,
+                      cidoc-crm:E53_Place ;
+             rdfs:label "Berlin" .
+
+
+###  https://ma-rie.eu/ontology/marie#Bernhard_Hoetger
+marie:Bernhard_Hoetger rdf:type owl:NamedIndividual ,
+                                cidoc-crm:E21_Person ;
+                       cidoc-crm:P100i_died_in marie:Tod_BH ;
+                       cidoc-crm:P11i_participated_in marie:Treffen_PMB_BH_1906_Paris ;
+                       cidoc-crm:P2_has_type marie:Core_Person ;
+                       cidoc-crm:P67i_is_referred_to_by marie:Brief_PMB_OM_1906-05-15 ;
+                       cidoc-crm:P98i_was_born marie:Geburt_BH ;
+                       rdfs:label "Bernhard Hoetger" .
+
+
+###  https://ma-rie.eu/ontology/marie#Bremen
+marie:Bremen rdf:type owl:NamedIndividual ,
+                      cidoc-crm:E53_Place ;
+             cidoc-crm:P7i_witnessed marie:Geburt_CRW ;
+             rdfs:label "Bremen" .
+
+
+###  https://ma-rie.eu/ontology/marie#Brief_PMB_CWB_1900-01-11
+marie:Brief_PMB_CWB_1900-01-11 rdf:type owl:NamedIndividual ,
+                                        cidoc-crm:E31_Document ,
+                                        cidoc-crm:E33_Linguistic_Object ;
+                               cidoc-crm:P67_refers_to marie:Clara_Rilke-Westhoff ;
+                               cidoc-crm:P70_documents marie:Treffen_PMB_CRW_1900_Uhlemann ;
+                               cidoc-crm:P94i_was_created_by marie:Begriffliche_Schoepfung_Brief_PMB_CWB_1900-01-11 ;
+                               marie:addressed_to marie:Carl_Woldemar_Becker ;
+                               rdfs:label "Brief Paula Modersohn-Becker an Carl Woldemar Becker, 11. Januar 1900"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Brief_PMB_CWB_1900-01-11 ;
+   owl:annotatedProperty cidoc-crm:P70_documents ;
+   owl:annotatedTarget marie:Treffen_PMB_CRW_1900_Uhlemann ;
+   marie:evidence "https://projekt-gutenberg.org/authors/paula-modersohn-becker/books/briefe-und-tagebuchblaetter/chapter/10/ (Brief vom 11.1.1900, \"Den Sonntag verbrachte ich mit Clara Westhoff bei Uhlemanns in Josinville bei Vincinnes.\")" ;
+   marie:provenance "letter"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Brief_PMB_MB_1899-08
+marie:Brief_PMB_MB_1899-08 rdf:type owl:NamedIndividual ,
+                                    cidoc-crm:E31_Document ,
+                                    cidoc-crm:E33_Linguistic_Object ;
+                           cidoc-crm:P67_refers_to marie:Clara_Rilke-Westhoff ;
+                           cidoc-crm:P70_documents marie:Treffen_PMB_CRW_1899_Worpswede ;
+                           cidoc-crm:P94i_was_created_by marie:Begriffliche_Schoepfung_Brief_PMB_MB_1899-08 ;
+                           marie:addressed_to marie:Mathilde_Becker ;
+                           rdfs:label "Brief Paula Modersohn-Becker an Mathilde Becker, August 1899"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Brief_PMB_MB_1899-08 ;
+   owl:annotatedProperty cidoc-crm:P70_documents ;
+   owl:annotatedTarget marie:Treffen_PMB_CRW_1899_Worpswede ;
+   marie:evidence "https://projekt-gutenberg.org/authors/paula-modersohn-becker/books/briefe-und-tagebuchblaetter/chapter/9/ (Brief August 1899 \"Nach einem ziemlich biederen Sonntag schlendern Klara [sic.] Westhoff und ich zusammen durchs Dorf.\")" ;
+   marie:provenance "letter"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Brief_PMB_MB_1905-11-26
+marie:Brief_PMB_MB_1905-11-26 rdf:type owl:NamedIndividual ,
+                                       cidoc-crm:E31_Document ,
+                                       cidoc-crm:E33_Linguistic_Object ;
+                              cidoc-crm:P67_refers_to marie:Auguste_Rodin ,
+                                                      marie:Clara_Rilke-Westhoff ,
+                                                      marie:Die_Bildhauerin_Clara_Rilke-Westhoff ,
+                                                      marie:Herstellung_die_Bildhauerin_Clara_Rilke ,
+                                                      marie:Mathilde_Becker ,
+                                                      marie:Paris ,
+                                                      marie:Rainer_Maria_Rilke ;
+                              cidoc-crm:P70_documents marie:Arbeitsverhaeltnis_RMR_AR_1905 ;
+                              cidoc-crm:P94i_was_created_by marie:Begriffliche_Schoepfung_Brief_PMB_MB_1905-11-26 ;
+                              marie:addressed_to marie:Mathilde_Becker ;
+                              rdfs:label "Brief Paula Modersohn-Becker an Mathilde Becker, 26. November 1905"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Brief_PMB_MB_1905-11-26 ;
+   owl:annotatedProperty cidoc-crm:P70_documents ;
+   owl:annotatedTarget marie:Arbeitsverhaeltnis_RMR_AR_1905 ;
+   marie:evidence "https://projekt-gutenberg.org/authors/paula-modersohn-becker/books/briefe-und-tagebuchblaetter/chapter/18/ (Brief vom 26. November 1905, \"Rilke, als Rodins Sekretär, bekommt da nach und nach Europas Intelligenz zu sehen\")" ;
+   marie:provenance "letter"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Brief_PMB_OM_1901-01-15
+marie:Brief_PMB_OM_1901-01-15 rdf:type owl:NamedIndividual ,
+                                       cidoc-crm:E31_Document ,
+                                       cidoc-crm:E33_Linguistic_Object ;
+                              cidoc-crm:P67_refers_to marie:Rainer_Maria_Rilke ;
+                              cidoc-crm:P70_documents marie:Treffen_PMB_RMR_1901_Berlin ;
+                              cidoc-crm:P94i_was_created_by marie:Begriffliche_Schoepfung_Brief_PMB_OM_1901-01-15 ;
+                              marie:addressed_to marie:Otto_Modersohn ;
+                              rdfs:label "Brief Paula Modersohn-Becker an Otto Modersohn, 15. Januar 1901"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Brief_PMB_OM_1901-01-15 ;
+   owl:annotatedProperty cidoc-crm:P70_documents ;
+   owl:annotatedTarget marie:Treffen_PMB_RMR_1901_Berlin ;
+   marie:evidence "https://projekt-gutenberg.org/authors/paula-modersohn-becker/books/briefe-und-tagebuchblaetter/chapter/13/ (Brief vom 15.1.1901, \"Am Sonntag bei Rilke war es schön.\")" ;
+   marie:provenance "letter"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Brief_PMB_OM_1906-05-15
+marie:Brief_PMB_OM_1906-05-15 rdf:type owl:NamedIndividual ,
+                                       cidoc-crm:E31_Document ,
+                                       cidoc-crm:E33_Linguistic_Object ;
+                              cidoc-crm:P67_refers_to marie:Bernhard_Hoetger ;
+                              cidoc-crm:P70_documents marie:Treffen_PMB_BH_1906_Paris ;
+                              cidoc-crm:P94i_was_created_by marie:Begriffliche_Schoepfung_Brief_PMB_OM_1906-05-15 ;
+                              marie:addressed_to marie:Otto_Modersohn ;
+                              rdfs:label "Brief Paula Modersohn-Becker an Otto Modersohn, 15. Mai 1906"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Brief_PMB_OM_1906-05-15 ;
+   owl:annotatedProperty cidoc-crm:P70_documents ;
+   owl:annotatedTarget marie:Treffen_PMB_BH_1906_Paris ;
+   marie:evidence "https://projekt-gutenberg.org/authors/paula-modersohn-becker/books/briefe-und-tagebuchblaetter/chapter/19/ (Brief vom 15.5.1906, \"Also Hoetger war in meinem Atelier und findet, daß ich großes Talent habe. Er hat mir so gute Dinge gesagt und alles mit so einer einfachen Güte. Es ist doch merkwürdig! In Bremen in der Ausstellung machten mir die Hoetgerschen Arbeiten doch den Haupteindruck. Nun scheinen wir uns gegenseitig so gut zu verstehen. Mir ist, als wenn ich ihn schon lange gekannt hätte.\")" ;
+   marie:provenance "letter"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Camille_Claudel
+marie:Camille_Claudel rdf:type owl:NamedIndividual ,
+                               cidoc-crm:E21_Person ;
+                      cidoc-crm:P100i_died_in marie:Tod_CC ;
+                      cidoc-crm:P2_has_type marie:Core_Person ;
+                      cidoc-crm:P98i_was_born marie:Geburt_CC ;
+                      rdfs:label "Camille Claudel" .
+
+
+###  https://ma-rie.eu/ontology/marie#Carl_Woldemar_Becker
+marie:Carl_Woldemar_Becker rdf:type owl:NamedIndividual ,
+                                    cidoc-crm:E21_Person ;
+                           cidoc-crm:P2_has_type marie:Peripheral_Person ;
+                           cidoc-crm:P97i_was_father_for marie:Geburt_PMB ;
+                           rdfs:label "Carl Woldemar Becker" .
+
+
+###  https://ma-rie.eu/ontology/marie#Clara_Rilke-Westhoff
+marie:Clara_Rilke-Westhoff rdf:type owl:NamedIndividual ,
+                                    cidoc-crm:E21_Person ;
+                           cidoc-crm:P100i_died_in marie:Tod_CRW ;
+                           cidoc-crm:P11i_participated_in marie:Treffen_PMB_CRW_1899_Worpswede ,
+                                                          marie:Treffen_PMB_CRW_1900_Uhlemann ;
+                           cidoc-crm:P2_has_type marie:Core_Person ;
+                           cidoc-crm:P62i_is_depicted_by marie:Die_Bildhauerin_Clara_Rilke-Westhoff ;
+                           cidoc-crm:P67i_is_referred_to_by marie:Brief_PMB_CWB_1900-01-11 ,
+                                                            marie:Brief_PMB_MB_1899-08 ,
+                                                            marie:Brief_PMB_MB_1905-11-26 ;
+                           cidoc-crm:P98i_was_born marie:Geburt_CRW ;
+                           rdfs:label "Clara Rilke-Westhoff" .
+
+
+###  https://ma-rie.eu/ontology/marie#Core_Person
+marie:Core_Person rdf:type owl:NamedIndividual ,
+                           cidoc-crm:E55_Type ;
+                  rdfs:label "core person"@en .
+
+
+###  https://ma-rie.eu/ontology/marie#Die_Bildhauerin_Clara_Rilke-Westhoff
+marie:Die_Bildhauerin_Clara_Rilke-Westhoff rdf:type owl:NamedIndividual ,
+                                                    cidoc-crm:E24_Physical_Human-Made_Thing ;
+                                           cidoc-crm:P108i_was_produced_by marie:Herstellung_die_Bildhauerin_Clara_Rilke ;
+                                           cidoc-crm:P62_depicts marie:Clara_Rilke-Westhoff ;
+                                           cidoc-crm:P67i_is_referred_to_by marie:Brief_PMB_MB_1905-11-26 ;
+                                           rdfs:label "Die Bildhauerin Clara Rilke-Westhoff"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Dresden
+marie:Dresden rdf:type owl:NamedIndividual ,
+                       cidoc-crm:E53_Place ;
+              cidoc-crm:P7i_witnessed marie:Geburt_PMB ;
+              rdfs:label "Dresden" .
+
+
+###  https://ma-rie.eu/ontology/marie#Employment
+marie:Employment rdf:type owl:NamedIndividual ,
+                          cidoc-crm:E55_Type ;
+                 rdfs:label "employment"@en .
+
+
+###  https://ma-rie.eu/ontology/marie#Exhibition
+marie:Exhibition rdf:type owl:NamedIndividual ,
+                          cidoc-crm:E55_Type ;
+                 rdfs:label "exhibition"@en .
+
+
+###  https://ma-rie.eu/ontology/marie#Fere-en-Tardenois
+marie:Fere-en-Tardenois rdf:type owl:NamedIndividual ,
+                                 cidoc-crm:E53_Place ;
+                        cidoc-crm:P7i_witnessed marie:Geburt_CC ;
+                        rdfs:label "Fère-en-Tardenois" .
+
+
+###  https://ma-rie.eu/ontology/marie#Geburt_AR
+marie:Geburt_AR rdf:type owl:NamedIndividual ,
+                         cidoc-crm:E67_Birth ;
+                cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1840> ;
+                cidoc-crm:P7_took_place_at marie:Paris ;
+                cidoc-crm:P98_brought_into_life marie:Auguste_Rodin ;
+                rdfs:label "Geburt Auguste Rodin"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Geburt_BH
+marie:Geburt_BH rdf:type owl:NamedIndividual ,
+                         cidoc-crm:E67_Birth ;
+                cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1874> ;
+                cidoc-crm:P7_took_place_at marie:Hoerde ;
+                cidoc-crm:P98_brought_into_life marie:Bernhard_Hoetger ;
+                rdfs:label "Geburt Bernhard Hoetger"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Geburt_CC
+marie:Geburt_CC rdf:type owl:NamedIndividual ,
+                         cidoc-crm:E67_Birth ;
+                cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1864> ;
+                cidoc-crm:P7_took_place_at marie:Fere-en-Tardenois ;
+                cidoc-crm:P98_brought_into_life marie:Camille_Claudel ;
+                rdfs:label "Geburt Camille Claudel"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Geburt_CRW
+marie:Geburt_CRW rdf:type owl:NamedIndividual ,
+                          cidoc-crm:E67_Birth ;
+                 cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1878> ;
+                 cidoc-crm:P7_took_place_at marie:Bremen ;
+                 cidoc-crm:P98_brought_into_life marie:Clara_Rilke-Westhoff ;
+                 rdfs:label "Geburt Clara Rilke-Westhoff"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Geburt_PMB
+marie:Geburt_PMB rdf:type owl:NamedIndividual ,
+                          cidoc-crm:E67_Birth ;
+                 cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1876> ;
+                 cidoc-crm:P7_took_place_at marie:Dresden ;
+                 cidoc-crm:P96_by_mother marie:Mathilde_Becker ;
+                 cidoc-crm:P97_from_father marie:Carl_Woldemar_Becker ;
+                 cidoc-crm:P98_brought_into_life marie:Paula_Modersohn-Becker ;
+                 rdfs:label "Geburt Paula Modersohn-Becker"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Geburt_PMB ;
+   owl:annotatedProperty cidoc-crm:P98_brought_into_life ;
+   owl:annotatedTarget marie:Paula_Modersohn-Becker ;
+   marie:evidence "https://d-nb.info/gnd/118582933" ;
+   marie:provenance "gnd"
+ ] .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Geburt_PMB ;
+   owl:annotatedProperty cidoc-crm:P4_has_time-span ;
+   owl:annotatedTarget <https://ma-rie.eu/ontology/marie#1876> ;
+   marie:evidence "https://d-nb.info/gnd/118582933" ;
+   marie:provenance "gnd"
+ ] .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Geburt_PMB ;
+   owl:annotatedProperty cidoc-crm:P7_took_place_at ;
+   owl:annotatedTarget marie:Dresden ;
+   marie:evidence "https://d-nb.info/gnd/118582933" ;
+   marie:provenance "gnd"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Geburt_RMR
+marie:Geburt_RMR rdf:type owl:NamedIndividual ,
+                          cidoc-crm:E67_Birth ;
+                 cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1875> ;
+                 cidoc-crm:P7_took_place_at marie:Prag ;
+                 cidoc-crm:P98_brought_into_life marie:Rainer_Maria_Rilke ;
+                 rdfs:label "Geburt Rainer Maria Rilke"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Herstellung_die_Bildhauerin_Clara_Rilke
+marie:Herstellung_die_Bildhauerin_Clara_Rilke rdf:type owl:NamedIndividual ,
+                                                       cidoc-crm:E12_Production ;
+                                              cidoc-crm:P108_has_produced marie:Die_Bildhauerin_Clara_Rilke-Westhoff ;
+                                              cidoc-crm:P14_carried_out_by marie:Paula_Modersohn-Becker ;
+                                              cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1905> ;
+                                              cidoc-crm:P67i_is_referred_to_by marie:Brief_PMB_MB_1905-11-26 ;
+                                              cidoc-crm:P7_took_place_at marie:Worpswede ;
+                                              rdfs:label "Herstellung: Die Bildhauerin Clara Rilke-Westhoff"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Herstellung_die_Bildhauerin_Clara_Rilke ;
+   owl:annotatedProperty cidoc-crm:P67i_is_referred_to_by ;
+   owl:annotatedTarget marie:Brief_PMB_MB_1905-11-26 ;
+   marie:evidence "https://online-sammlung.hamburger-kunsthalle.de/de/objekt/HK-2362/die-bildhauerin-clara-rilke-westhoff" ;
+   marie:provenance "collection"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Hoerde
+marie:Hoerde rdf:type owl:NamedIndividual ,
+                      cidoc-crm:E53_Place ;
+             cidoc-crm:P7i_witnessed marie:Geburt_BH ;
+             rdfs:label "Hörde" .
+
+
+###  https://ma-rie.eu/ontology/marie#Joinville-le-Pont
+marie:Joinville-le-Pont rdf:type owl:NamedIndividual ,
+                                 cidoc-crm:E53_Place ;
+                        cidoc-crm:P7i_witnessed marie:Treffen_PMB_CRW_1900_Uhlemann ;
+                        cidoc-crm:P3_has_note "Quelle schreibt ‘Josinville bei Vincinnes’ (11.1.1900) und ‘Joinville’ (29.1. und 4.5.1900); Identifikation mit Joinville-le-Pont durch die Bearbeiterin." ;
+                        rdfs:label "Joinville-le-Pont" .
+
+
+###  https://ma-rie.eu/ontology/marie#Katalog_BH_CC_1905_Galerie-Blot
+marie:Katalog_BH_CC_1905_Galerie-Blot rdf:type owl:NamedIndividual ,
+                                               cidoc-crm:E31_Document ;
+                                      cidoc-crm:P70_documents marie:Ausstellung_BH_CC_1905_Paris ;
+                                      rdfs:label "Katalog Galerie Blot, 1905"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Katalog_BH_CC_1905_Galerie-Blot ;
+   owl:annotatedProperty cidoc-crm:P70_documents ;
+   owl:annotatedTarget marie:Ausstellung_BH_CC_1905_Paris ;
+   marie:evidence "Deseyve und Schmidt 2025, Faksimile des Ausstellungskatalogs von 1905, S. 153" ,
+                  "Deseyve und Schmidt 2025, S. 10" ;
+   marie:provenance "literature"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Katalog_BH_CC_2025_PMB-Museum-Bremen_Alte-Nationalgalerie-Berlin_Musee-CC-Nogent-sur-Seine
+marie:Katalog_BH_CC_2025_PMB-Museum-Bremen_Alte-Nationalgalerie-Berlin_Musee-CC-Nogent-sur-Seine rdf:type owl:NamedIndividual ,
+                                                                                                          cidoc-crm:E31_Document ;
+                                                                                                 cidoc-crm:P70_documents marie:Treffen_PMB_BH_1906_Paris ;
+                                                                                                 rdfs:label "Deseyve und Schmidt 2025"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Katalog_BH_CC_2025_PMB-Museum-Bremen_Alte-Nationalgalerie-Berlin_Musee-CC-Nogent-sur-Seine ;
+   owl:annotatedProperty cidoc-crm:P70_documents ;
+   owl:annotatedTarget marie:Treffen_PMB_BH_1906_Paris ;
+   marie:evidence "Deseyve und Schmidt 2025, S. 16" ;
+   marie:provenance "literature"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Mathilde_Becker
+marie:Mathilde_Becker rdf:type owl:NamedIndividual ,
+                               cidoc-crm:E21_Person ;
+                      cidoc-crm:P2_has_type marie:Peripheral_Person ;
+                      cidoc-crm:P67i_is_referred_to_by marie:Brief_PMB_MB_1905-11-26 ;
+                      cidoc-crm:P96i_gave_birth marie:Geburt_PMB ;
+                      rdfs:label "Mathilde Becker" .
+
+
+###  https://ma-rie.eu/ontology/marie#Meeting
+marie:Meeting rdf:type owl:NamedIndividual ,
+                       cidoc-crm:E55_Type ;
+              rdfs:label "meeting"@en .
+
+
+###  https://ma-rie.eu/ontology/marie#Meudon
+marie:Meudon rdf:type owl:NamedIndividual ,
+                      cidoc-crm:E53_Place ;
+             cidoc-crm:P7i_witnessed marie:Tod_AR ;
+             rdfs:label "Meudon" .
+
+
+###  https://ma-rie.eu/ontology/marie#Montdevergues
+marie:Montdevergues rdf:type owl:NamedIndividual ,
+                             cidoc-crm:E53_Place ;
+                    cidoc-crm:P7i_witnessed marie:Tod_CC ;
+                    rdfs:label "Montdevergues" .
+
+
+###  https://ma-rie.eu/ontology/marie#Ottersberg-Fischerhude
+marie:Ottersberg-Fischerhude rdf:type owl:NamedIndividual ,
+                                      cidoc-crm:E53_Place ;
+                             cidoc-crm:P7i_witnessed marie:Tod_CRW ;
+                             rdfs:label "Ottersberg-Fischerhude" .
+
+
+###  https://ma-rie.eu/ontology/marie#Otto_Modersohn
+marie:Otto_Modersohn rdf:type owl:NamedIndividual ,
+                              cidoc-crm:E21_Person ;
+                     cidoc-crm:P2_has_type marie:Peripheral_Person ;
+                     rdfs:label "Otto Modersohn" .
+
+
+###  https://ma-rie.eu/ontology/marie#Paris
+marie:Paris rdf:type owl:NamedIndividual ,
+                     cidoc-crm:E53_Place ;
+            cidoc-crm:P67i_is_referred_to_by marie:Brief_PMB_MB_1905-11-26 ;
+            cidoc-crm:P7i_witnessed marie:Ausstellung_BH_CC_1905_Paris ,
+                                    marie:Begriffliche_Schoepfung_Brief_PMB_CWB_1900-01-11 ,
+                                    marie:Begriffliche_Schoepfung_Brief_PMB_OM_1906-05-15 ,
+                                    marie:Geburt_AR ,
+                                    marie:Treffen_PMB_BH_1906_Paris ;
+            rdfs:label "Paris" .
+
+
+###  https://ma-rie.eu/ontology/marie#Paula_Modersohn-Becker
+marie:Paula_Modersohn-Becker rdf:type owl:NamedIndividual ,
+                                      cidoc-crm:E21_Person ;
+                             cidoc-crm:P100i_died_in marie:Tod_PMB ;
+                             cidoc-crm:P11i_participated_in marie:Treffen_PMB_BH_1906_Paris ,
+                                                            marie:Treffen_PMB_CRW_1899_Worpswede ,
+                                                            marie:Treffen_PMB_CRW_1900_Uhlemann ;
+                             cidoc-crm:P14i_performed marie:Begriffliche_Schoepfung_Brief_PMB_CWB_1900-01-11 ,
+                                                      marie:Begriffliche_Schoepfung_Brief_PMB_MB_1899-08 ,
+                                                      marie:Begriffliche_Schoepfung_Brief_PMB_MB_1905-11-26 ,
+                                                      marie:Begriffliche_Schoepfung_Brief_PMB_OM_1906-05-15 ,
+                                                      marie:Herstellung_die_Bildhauerin_Clara_Rilke ;
+                             cidoc-crm:P2_has_type marie:Core_Person ;
+                             cidoc-crm:P98i_was_born marie:Geburt_PMB ;
+                             rdfs:label "Paula Modersohn-Becker" .
+
+
+###  https://ma-rie.eu/ontology/marie#Peripheral_Person
+marie:Peripheral_Person rdf:type owl:NamedIndividual ,
+                                 cidoc-crm:E55_Type ;
+                        rdfs:label "peripheral person"@en .
+
+
+###  https://ma-rie.eu/ontology/marie#Prag
+marie:Prag rdf:type owl:NamedIndividual ,
+                    cidoc-crm:E53_Place ;
+           cidoc-crm:P7i_witnessed marie:Geburt_RMR ;
+           rdfs:label "Prag" .
+
+
+###  https://ma-rie.eu/ontology/marie#Rainer_Maria_Rilke
+marie:Rainer_Maria_Rilke rdf:type owl:NamedIndividual ,
+                                  cidoc-crm:E21_Person ;
+                         cidoc-crm:P100i_died_in marie:Tod_RMR ;
+                         cidoc-crm:P2_has_type marie:Core_Person ;
+                         cidoc-crm:P67i_is_referred_to_by marie:Brief_PMB_MB_1905-11-26 ;
+                         cidoc-crm:P98i_was_born marie:Geburt_RMR ;
+                         rdfs:label "Rainer Maria Rilke" .
+
+
+###  https://ma-rie.eu/ontology/marie#Tod_AR
+marie:Tod_AR rdf:type owl:NamedIndividual ,
+                      cidoc-crm:E69_Death ;
+             cidoc-crm:P100_was_death_of marie:Auguste_Rodin ;
+             cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1917> ;
+             cidoc-crm:P7_took_place_at marie:Meudon ;
+             rdfs:label "Tod Auguste Rodin"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Tod_BH
+marie:Tod_BH rdf:type owl:NamedIndividual ,
+                      cidoc-crm:E69_Death ;
+             cidoc-crm:P100_was_death_of marie:Bernhard_Hoetger ;
+             cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1949> ;
+             cidoc-crm:P7_took_place_at marie:Unterseen ;
+             rdfs:label "Tod Bernhard Hoetger"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Tod_CC
+marie:Tod_CC rdf:type owl:NamedIndividual ,
+                      cidoc-crm:E69_Death ;
+             cidoc-crm:P100_was_death_of marie:Camille_Claudel ;
+             cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1943> ;
+             cidoc-crm:P7_took_place_at marie:Montdevergues ;
+             rdfs:label "Tod Camille Claudel"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Tod_CRW
+marie:Tod_CRW rdf:type owl:NamedIndividual ,
+                       cidoc-crm:E69_Death ;
+              cidoc-crm:P100_was_death_of marie:Clara_Rilke-Westhoff ;
+              cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1954> ;
+              cidoc-crm:P7_took_place_at marie:Ottersberg-Fischerhude ;
+              rdfs:label "Tod Clara Rilke-Westhoff"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Tod_PMB
+marie:Tod_PMB rdf:type owl:NamedIndividual ,
+                       cidoc-crm:E69_Death ;
+              cidoc-crm:P100_was_death_of marie:Paula_Modersohn-Becker ;
+              cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1907> ;
+              cidoc-crm:P7_took_place_at marie:Worpswede ;
+              rdfs:label "Tod Paula Modersohn-Becker"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Tod_PMB ;
+   owl:annotatedProperty cidoc-crm:P100_was_death_of ;
+   owl:annotatedTarget marie:Paula_Modersohn-Becker ;
+   marie:evidence "https://d-nb.info/gnd/118582933" ;
+   marie:provenance "gnd"
+ ] .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Tod_PMB ;
+   owl:annotatedProperty cidoc-crm:P4_has_time-span ;
+   owl:annotatedTarget <https://ma-rie.eu/ontology/marie#1907> ;
+   marie:evidence "https://d-nb.info/gnd/118582933" ;
+   marie:provenance "gnd"
+ ] .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Tod_PMB ;
+   owl:annotatedProperty cidoc-crm:P7_took_place_at ;
+   owl:annotatedTarget marie:Worpswede ;
+   marie:evidence "https://d-nb.info/gnd/118582933" ;
+   marie:provenance "gnd"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Tod_RMR
+marie:Tod_RMR rdf:type owl:NamedIndividual ,
+                       cidoc-crm:E69_Death ;
+              cidoc-crm:P100_was_death_of marie:Rainer_Maria_Rilke ;
+              cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1926> ;
+              cidoc-crm:P7_took_place_at marie:Valmont ;
+              rdfs:label "Tod Rainer Maria Rilke"@de .
+
+
+###  https://ma-rie.eu/ontology/marie#Treffen_PMB_BH_1906_Paris
+marie:Treffen_PMB_BH_1906_Paris rdf:type owl:NamedIndividual ,
+                                         cidoc-crm:E7_Activity ;
+                                cidoc-crm:P11_had_participant marie:Bernhard_Hoetger ,
+                                                              marie:Paula_Modersohn-Becker ;
+                                cidoc-crm:P2_has_type marie:Meeting ;
+                                cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1906> ;
+                                cidoc-crm:P70i_is_documented_in marie:Brief_PMB_OM_1906-05-15 ,
+                                                                marie:Katalog_BH_CC_2025_PMB-Museum-Bremen_Alte-Nationalgalerie-Berlin_Musee-CC-Nogent-sur-Seine ;
+                                cidoc-crm:P7_took_place_at marie:Paris ;
+                                cidoc-crm:P3_has_note "Ort erschlossen: Brief (Mai 1906) nennt Atelier von Paula Modersohn-Becker als Treffpunkt, die seit Februar 1906 in Paris lebte; Katalog (Deseyve und Schmidt 2025) nennt Treffen der beiden vor Hoetgers Rückkehr nach Deutschland." ;
+                                rdfs:label "Treffen Modersohn-Becker – Hoetger, 1906"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Treffen_PMB_BH_1906_Paris ;
+   owl:annotatedProperty cidoc-crm:P70i_is_documented_in ;
+   owl:annotatedTarget marie:Brief_PMB_OM_1906-05-15 ;
+   marie:evidence "https://projekt-gutenberg.org/authors/paula-modersohn-becker/books/briefe-und-tagebuchblaetter/chapter/19/ (Brief vom 15.5.1906, \"Also Hoetger war in meinem Atelier und findet, daß ich großes Talent habe. Er hat mir so gute Dinge gesagt und alles mit so einer einfachen Güte. Es ist doch merkwürdig! In Bremen in der Ausstellung machten mir die Hoetgerschen Arbeiten doch den Haupteindruck. Nun scheinen wir uns gegenseitig so gut zu verstehen. Mir ist, als wenn ich ihn schon lange gekannt hätte.\")" ;
+   marie:provenance "letter"
+ ] .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Treffen_PMB_BH_1906_Paris ;
+   owl:annotatedProperty cidoc-crm:P70i_is_documented_in ;
+   owl:annotatedTarget marie:Katalog_BH_CC_2025_PMB-Museum-Bremen_Alte-Nationalgalerie-Berlin_Musee-CC-Nogent-sur-Seine ;
+   marie:evidence "Deseyve und Schmidt 2025, S. 16" ;
+   marie:provenance "literature"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Treffen_PMB_CRW_1899_Worpswede
+marie:Treffen_PMB_CRW_1899_Worpswede rdf:type owl:NamedIndividual ,
+                                              cidoc-crm:E7_Activity ;
+                                     cidoc-crm:P11_had_participant marie:Clara_Rilke-Westhoff ,
+                                                                   marie:Paula_Modersohn-Becker ;
+                                     cidoc-crm:P2_has_type marie:Meeting ;
+                                     cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1899> ;
+                                     cidoc-crm:P70i_is_documented_in marie:Brief_PMB_MB_1899-08 ;
+                                     cidoc-crm:P7_took_place_at marie:Worpswede ;
+                                     rdfs:label "Treffen Modersohn-Becker – Rilke-Westhoff, 1899"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Treffen_PMB_CRW_1899_Worpswede ;
+   owl:annotatedProperty cidoc-crm:P70i_is_documented_in ;
+   owl:annotatedTarget marie:Brief_PMB_MB_1899-08 ;
+   marie:evidence "https://projekt-gutenberg.org/authors/paula-modersohn-becker/books/briefe-und-tagebuchblaetter/chapter/9/ (Brief August 1899 \"Nach einem ziemlich biederen Sonntag schlendern Klara [sic.] Westhoff und ich zusammen durchs Dorf.\")" ;
+   marie:provenance "letter"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Treffen_PMB_CRW_1900_Uhlemann
+marie:Treffen_PMB_CRW_1900_Uhlemann rdf:type owl:NamedIndividual ,
+                                             cidoc-crm:E7_Activity ;
+                                    cidoc-crm:P11_had_participant marie:Clara_Rilke-Westhoff ,
+                                                                  marie:Paula_Modersohn-Becker ;
+                                    cidoc-crm:P2_has_type marie:Meeting ;
+                                    cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1900> ;
+                                    cidoc-crm:P70i_is_documented_in marie:Brief_PMB_CWB_1900-01-11 ;
+                                    cidoc-crm:P7_took_place_at marie:Joinville-le-Pont ;
+                                    rdfs:label "Treffen Modersohn-Becker – Rilke-Westhoff, 1900"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Treffen_PMB_CRW_1900_Uhlemann ;
+   owl:annotatedProperty cidoc-crm:P70i_is_documented_in ;
+   owl:annotatedTarget marie:Brief_PMB_CWB_1900-01-11 ;
+   marie:evidence "https://projekt-gutenberg.org/authors/paula-modersohn-becker/books/briefe-und-tagebuchblaetter/chapter/10/ (Brief vom 11.1.1900, \"Den Sonntag verbrachte ich mit Clara Westhoff bei Uhlemanns in Josinville bei Vincinnes.\")" ;
+   marie:provenance "letter"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Treffen_PMB_RMR_1901_Berlin
+marie:Treffen_PMB_RMR_1901_Berlin rdf:type owl:NamedIndividual ,
+                                           cidoc-crm:E7_Activity ;
+                                  cidoc-crm:P11_had_participant marie:Paula_Modersohn-Becker ,
+                                                                marie:Rainer_Maria_Rilke ;
+                                  cidoc-crm:P2_has_type marie:Meeting ;
+                                  cidoc-crm:P4_has_time-span <https://ma-rie.eu/ontology/marie#1901> ;
+                                  cidoc-crm:P70i_is_documented_in marie:Brief_PMB_OM_1901-01-15 ;
+                                  cidoc-crm:P7_took_place_at marie:Berlin ;
+                                  cidoc-crm:P3_has_note """Ort erschlossen aus  \"Als ich seine Stimme hörte, war es mir wie ein Stückchen Worpswede, obgleich ich vorher durch dies Getöse der großen Stadt ein wenig verängstet war.\" Große Stadt und Absendeort Berlin
+https://projekt-gutenberg.org/authors/paula-modersohn-becker/books/briefe-und-tagebuchblaetter/chapter/13/""" ;
+                                  rdfs:label "Treffen Modersohn-Becker – Rilke, 1901"@de .
+
+[ rdf:type owl:Axiom ;
+   owl:annotatedSource marie:Treffen_PMB_RMR_1901_Berlin ;
+   owl:annotatedProperty cidoc-crm:P70i_is_documented_in ;
+   owl:annotatedTarget marie:Brief_PMB_OM_1901-01-15 ;
+   marie:evidence "https://projekt-gutenberg.org/authors/paula-modersohn-becker/books/briefe-und-tagebuchblaetter/chapter/13/ (Brief vom 15.1.1901, \"Am Sonntag bei Rilke war es schön.\")" ;
+   marie:provenance "letter"
+ ] .
+
+
+###  https://ma-rie.eu/ontology/marie#Unterseen
+marie:Unterseen rdf:type owl:NamedIndividual ,
+                         cidoc-crm:E53_Place ;
+                cidoc-crm:P7i_witnessed marie:Tod_BH ;
+                rdfs:label "Unterseen" .
+
+
+###  https://ma-rie.eu/ontology/marie#Valmont
+marie:Valmont rdf:type owl:NamedIndividual ,
+                       cidoc-crm:E53_Place ;
+              cidoc-crm:P7i_witnessed marie:Tod_RMR ;
+              rdfs:label "Valmont" .
+
+
+###  https://ma-rie.eu/ontology/marie#Worpswede
+marie:Worpswede rdf:type owl:NamedIndividual ,
+                         cidoc-crm:E53_Place ;
+                cidoc-crm:P7i_witnessed marie:Begriffliche_Schoepfung_Brief_PMB_MB_1899-08 ,
+                                        marie:Begriffliche_Schoepfung_Brief_PMB_MB_1905-11-26 ,
+                                        marie:Herstellung_die_Bildhauerin_Clara_Rilke ,
+                                        marie:Tod_PMB ,
+                                        marie:Treffen_PMB_CRW_1899_Worpswede ;
+                rdfs:label "Worpswede" .
+
+
+###  https://ma-rie.eu/ontology/marie#1840
+<https://ma-rie.eu/ontology/marie#1840> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Geburt_AR ;
+                                        rdfs:label "1840" .
+
+
+###  https://ma-rie.eu/ontology/marie#1864
+<https://ma-rie.eu/ontology/marie#1864> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Geburt_CC ;
+                                        rdfs:label "1864" .
+
+
+###  https://ma-rie.eu/ontology/marie#1874
+<https://ma-rie.eu/ontology/marie#1874> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Geburt_BH ;
+                                        rdfs:label "1874" .
+
+
+###  https://ma-rie.eu/ontology/marie#1875
+<https://ma-rie.eu/ontology/marie#1875> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Geburt_RMR ;
+                                        rdfs:label "1875" .
+
+
+###  https://ma-rie.eu/ontology/marie#1876
+<https://ma-rie.eu/ontology/marie#1876> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Geburt_PMB ;
+                                        rdfs:label "1876" .
+
+
+###  https://ma-rie.eu/ontology/marie#1878
+<https://ma-rie.eu/ontology/marie#1878> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Geburt_CRW ;
+                                        rdfs:label "1878" .
+
+
+###  https://ma-rie.eu/ontology/marie#1899
+<https://ma-rie.eu/ontology/marie#1899> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Begriffliche_Schoepfung_Brief_PMB_MB_1899-08 ;
+                                        rdfs:label "1899" .
+
+
+###  https://ma-rie.eu/ontology/marie#1900
+<https://ma-rie.eu/ontology/marie#1900> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Begriffliche_Schoepfung_Brief_PMB_CWB_1900-01-11 ;
+                                        rdfs:label "1900" .
+
+
+###  https://ma-rie.eu/ontology/marie#1901
+<https://ma-rie.eu/ontology/marie#1901> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        rdfs:label "1901" .
+
+
+###  https://ma-rie.eu/ontology/marie#1905
+<https://ma-rie.eu/ontology/marie#1905> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Ausstellung_BH_CC_1905_Paris ,
+                                                                      marie:Begriffliche_Schoepfung_Brief_PMB_MB_1905-11-26 ,
+                                                                      marie:Herstellung_die_Bildhauerin_Clara_Rilke ;
+                                        rdfs:label "1905" .
+
+
+###  https://ma-rie.eu/ontology/marie#1906
+<https://ma-rie.eu/ontology/marie#1906> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Begriffliche_Schoepfung_Brief_PMB_OM_1906-05-15 ,
+                                                                      marie:Treffen_PMB_BH_1906_Paris ;
+                                        rdfs:label "1906" .
+
+
+###  https://ma-rie.eu/ontology/marie#1907
+<https://ma-rie.eu/ontology/marie#1907> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Tod_PMB ;
+                                        rdfs:label "1907" .
+
+
+###  https://ma-rie.eu/ontology/marie#1917
+<https://ma-rie.eu/ontology/marie#1917> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Tod_AR ;
+                                        rdfs:label "1917" .
+
+
+###  https://ma-rie.eu/ontology/marie#1926
+<https://ma-rie.eu/ontology/marie#1926> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Tod_RMR ;
+                                        rdfs:label "1926" .
+
+
+###  https://ma-rie.eu/ontology/marie#1943
+<https://ma-rie.eu/ontology/marie#1943> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Tod_CC ;
+                                        rdfs:label "1943" .
+
+
+###  https://ma-rie.eu/ontology/marie#1949
+<https://ma-rie.eu/ontology/marie#1949> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Tod_BH ;
+                                        rdfs:label "1949" .
+
+
+###  https://ma-rie.eu/ontology/marie#1954
+<https://ma-rie.eu/ontology/marie#1954> rdf:type owl:NamedIndividual ,
+                                                 cidoc-crm:E52_Time-Span ;
+                                        cidoc-crm:P4i_is_time-span_of marie:Tod_CRW ;
+                                        rdfs:label "1954" .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
