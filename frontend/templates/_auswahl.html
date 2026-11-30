@@ -6,7 +6,7 @@
     <select id="{{ feld }}" name="{{ feld }}">
       <option value="">Person wählen</option>
       {% for p in personen %}
-      <option value="{{ p.name }}" {% if p.name == gewaehlt %}selected{% endif %}>{{ p.name }}</option>
+      <option value="{{ p.id }}" {% if p.id == gewaehlt %}selected{% endif %}>{{ p.label }}</option>
       {% endfor %}
     </select>
   </div>

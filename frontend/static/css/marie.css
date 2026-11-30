@@ -142,3 +142,10 @@ td { font-family: var(--schrift-text); }
 
 /* Hinweis bei unvollständiger Auswahl */
 .meldung { margin: 0; color: var(--marie-blau); font-family: var(--schrift-text); }
+
+/* Verbindungstabelle */
+.verbindungen { width: 100%; }
+.verbindungen td { vertical-align: top; }
+.belege { font-size: 0.8rem; }
+.belege p { margin: 0 0 0.4rem; }
+.belege a { color: var(--marie-blau); }

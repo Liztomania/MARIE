@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block titel %}MARIE – {{ person_a }} und {{ person_b }}{% endblock %}
+{% block titel %}MARIE – {{ name_a }} und {{ name_b }}{% endblock %}
 {% block inhalt %}
 <header class="kopf">
   <a class="logo logo--klein" href="{{ url_for('start') }}">
@@ -14,14 +14,35 @@
   <section class="panel panel--netzwerk">
     <h2>Netzwerk</h2>
     {% if beziehungen %}
-    <table>
-      <tr><th>Von</th><th>Beziehung</th><th>Zu</th></tr>
+    {% if not direkt %}
+    <p class="hinweis">Keine direkte Verbindung. So sind {{ name_a }} und {{ name_b }} über andere Personen verbunden:</p>
+    {% endif %}
+    <table class="verbindungen">
+      <tr><th>Von</th><th>Zu</th><th>Ereignis</th><th>Jahr</th><th>Quellenart</th><th>Beleg</th></tr>
       {% for b in beziehungen %}
-      <tr><td>{{ b.von }}</td><td>{{ b.typ }}</td><td>{{ b.zu }}</td></tr>
+      <tr>
+        <td>{{ b.von }}</td>
+        <td>{{ b.zu }}</td>
+        <td>{{ b.ereignis }}</td>
+        <td>{{ b.jahr or '–' }}</td>
+        <td>{% for h in b.herkunft or [] %}{{ herkunft.get(h, h) }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+        <td class="belege">
+          {% for beleg in b.belege or [] %}
+          <p>
+            {% if beleg.startswith('http') %}
+              {% set teile = beleg.split(' ', 1) %}
+              <a href="{{ teile[0] }}">Quelle öffnen</a>{% if teile|length > 1 %} {{ teile[1] }}{% endif %}
+            {% else %}
+              {{ beleg }}
+            {% endif %}
+          </p>
+          {% endfor %}
+        </td>
+      </tr>
       {% endfor %}
     </table>
     {% else %}
-    <p class="hinweis">Keine direkte Verbindung gefunden.</p>
+    <p class="hinweis">Keine Verbindung gefunden.</p>
     {% endif %}
   </section>
 
