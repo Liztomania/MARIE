@@ -2,7 +2,7 @@
 """
 ttl_to_cypher.py - MARIE: Protégé-Export (Turtle) -> Neo4j (Cypher, MERGE)
 
-Aufruf:   python3 ttl_to_cypher.py ontology/marie.ttl data/erstbestand.cypher
+Aufruf:   python3 ttl_to_cypher.py model/marie.ttl data/erstbestand.cypher
 
 Mapping-Regeln (Stand 30.11.2026)
 ---------------------------------

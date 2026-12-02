@@ -13,7 +13,7 @@ Dieses Repositorium enthält den funktionalen Prototyp, der im Rahmen einer Mast
 Das Repositorium bildet die Prüfungsleistungen der Masterarbeit ab:
 
 - **Thesis:** Die schriftliche Ausarbeitung wird nach Abgabe im Ordner [`thesis/`](./thesis) als PDF abgelegt.
-- **Daten:** Der Erstbestand der Datenbank liegt als Cypher-Dateien in [`data/`](./data). Er wird mit `data/ttl_to_cypher.py` aus dem Protégé-Export [`ontology/marie.ttl`](./ontology/marie.ttl) erzeugt; Reihenfolge und Inhalt der Dateien erläutert [`data/README.md`](./data/README.md).
+- **Daten:** Der Erstbestand der Datenbank liegt als Cypher-Dateien in [`data/`](./data). Er wird mit `data/ttl_to_cypher.py` aus dem Protégé-Export [`model/marie.ttl`](./model/marie.ttl) erzeugt; Reihenfolge und Inhalt der Dateien erläutert [`data/README.md`](./data/README.md).
 - **Prototyp/Website:** Das Python-Backend (Flask) in [`backend/`](./backend) fragt die Neo4j-Datenbank per Cypher ab und liefert die Seiten aus; Templates, CSS und die Netzwerkansicht (Cytoscape.js) liegen in [`frontend/`](./frontend).
 - **Poster:** Wird nach Fertigstellung in [`poster/`](./poster) als PDF abgelegt.
 
@@ -39,7 +39,7 @@ Die Fundstelle jeder Beziehung ist in der Datenbank als Kanteneigenschaft (`prov
 
 ## Datenmodellierung
 
-Die Modellierung folgt den Stufen vom konzeptuellen über das logische zum physischen Modell: Ausgangspunkt ist ein Entity-Relationship-Modell (draw.io), auf dessen Basis die Entscheidung für CIDOC CRM (Version 7.1.3) als Ontologie begründet wird. Die Abbildung auf CIDOC CRM wurde in [Protégé](https://protege.stanford.edu/) modelliert und mit Individuen getestet; der Turtle-Export liegt als [`ontology/marie.ttl`](./ontology/marie.ttl) vor. Aus ihm wird der Erstbestand der Neo4j-Datenbank in [`data/`](./data) erzeugt.
+Die Modellierung folgt den Stufen vom konzeptuellen über das logische zum physischen Modell: Ausgangspunkt ist ein Entity-Relationship-Modell (draw.io), auf dessen Basis die Entscheidung für CIDOC CRM (Version 7.1.3) als Ontologie begründet wird. Die Abbildung auf CIDOC CRM wurde in [Protégé](https://protege.stanford.edu/) modelliert und mit Individuen getestet; der Turtle-Export liegt als [`model/marie.ttl`](./model/marie.ttl) vor. Aus ihm wird der Erstbestand der Neo4j-Datenbank in [`data/`](./data) erzeugt.
 
 ## Software
 
@@ -57,7 +57,7 @@ Die Modellierung folgt den Stufen vom konzeptuellen über das logische zum physi
 ├── data/        # Erstbestand (erstbestand.cypher), abgeleitete Netzwerkkanten, Prüfabfragen, Konvertierungsskript ttl_to_cypher.py
 ├── docs/        # Dokumentation, Screenshots
 ├── frontend/    # Templates (Jinja2/HTML), CSS, Schriften, Abbildungen, Cytoscape.js-Netzwerkansicht
-├── ontology/    # Protégé-Export der MARIE-Ontologie (marie.ttl), ER-Modell
+├── model/       # Protégé-Export der MARIE-Ontologie (marie.ttl), ER-Modell
 ├── poster/      # Poster (PDF)
 └── thesis/      # Schriftliche Ausarbeitung (PDF)
 ```
