@@ -1,6 +1,6 @@
 # MARIE – Meeting Artists in Research and Interdisciplinary Education
 
-Netzwerkvisualisierung kunsthistorischer Beziehungen am Fallbeispiel Paula Modersohn-Becker.
+Visualisierung kunsthistorischer Netzwerke am Fallbeispiel Paula Modersohn-Becker.
 
 Dieses Repositorium enthält den funktionalen Prototyp, der im Rahmen einer Masterarbeit im Studiengang *Digitale Methodik in den Geistes- und Kulturwissenschaften* (Hochschule Mainz und Johannes Gutenberg-Universität Mainz) entstanden ist.
 
