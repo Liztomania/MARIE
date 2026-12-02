@@ -1,1 +1,3 @@
-Styleguide, Architektur-Dokumentation, Screenshots
+# Dokumentation
+
+Screenshots der Ansichten des Prototyps (`screenshots/`).
