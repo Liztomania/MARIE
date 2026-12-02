@@ -4,21 +4,22 @@ Netzwerkvisualisierung kunsthistorischer Beziehungen am Fallbeispiel Paula Moder
 
 Dieses Repositorium enthält den funktionalen Prototyp, der im Rahmen einer Masterarbeit im Studiengang *Digitale Methodik in den Geistes- und Kulturwissenschaften* (Johannes Gutenberg-Universität Mainz) entstanden ist.
 
-🔗 Landingpage: [ma-rie.eu](https://www.ma-rie.eu/) ([Repository](https://github.com/Liztomania/MARIE-landing)))
-🔗 Prototyp: *ma-rie.eu/prototype (folgt)*
+
+🔗 Prototyp: (Link folgt noch, Stand Dezember 2026)
+🔗 Landingpage: [ma-rie.eu](https://www.ma-rie.eu/) ([Repository](https://github.com/Liztomania/MARIE-landing))
 
 ### Inhalt
 
 Das Repositorium bildet die Prüfungsleistungen der Masterarbeit ab:
 
-- <u>Thesis:</u> Die schriftliche Ausarbeitung liegt im Ordner [`thesis/`](./thesis) als PDF vor.
-- <u>Data:</u> Datengrundlage und aufbereitete Datensätze liegen in [`data/`](./data). Die Struktur und Herkunft der Daten ist im [DataDictionary.md](./data/DataDictionary.md) tabellarisch erläutert; Importbefehle und Beispiel-Cypher-Queries sind in [`backend/Queries.md`](./backend/Queries.md) dokumentiert.
-- <u>Prototyp/Website:</u> Quellcode der interaktiven Netzwerkvisualisierung liegt in [`frontend/`](./frontend), die API-Anbindung an Neo4j in [`backend/`](./backend).
-- <u>Poster:</u> Liegt als PNG/PDF in [`poster/`](./poster) vor.
+- **Thesis:** Die schriftliche Ausarbeitung wird nach Abgabe im Ordner [`thesis/`](./thesis) als PDF abgelegt.
+- **Daten:** Der Erstbestand der Datenbank liegt als Cypher-Dateien in [`data/`](./data). Er wird mit `data/ttl_to_cypher.py` aus dem Protégé-Export [`ontology/marie.ttl`](./ontology/marie.ttl) erzeugt; Reihenfolge und Inhalt der Dateien erläutert [`data/README.md`](./data/README.md).
+- **Prototyp/Website:** Das Python-Backend (Flask) in [`backend/`](./backend) fragt die Neo4j-Datenbank per Cypher ab und liefert die Seiten aus; Templates, CSS und die Netzwerkansicht (Cytoscape.js) liegen in [`frontend/`](./frontend).
+- **Poster:** Wird nach Fertigstellung in [`poster/`](./poster) als PDF abgelegt.
 
 ## Projektkontext
 
-MARIE macht künstlerische und persönliche Beziehungen zwischen historischen Akteur:innen sichtbar, die in normdatenbasierten Systemen wie GND oder Wikidata nicht primär als Netzwerk erschlossen sind. Als Fallbeispiel dient ein Sechs-Personen-Netzwerk um Paula Modersohn-Becker:
+MARIE macht künstlerische und persönliche Beziehungen zwischen historischen Akteur:innen sichtbar, die in normdatenbasierten Systemen wie der GND oder Wikidata nicht primär als Netzwerk erschlossen sind. Als Fallbeispiel dient ein Sechs-Personen-Netzwerk um Paula Modersohn-Becker:
 
 - Paula Modersohn-Becker
 - Rainer Maria Rilke
@@ -29,46 +30,78 @@ MARIE macht künstlerische und persönliche Beziehungen zwischen historischen Ak
 
 ## Datenquellen
 
-- **GND** (via [lobid.org](https://lobid.org) / DNB-Turtle-Endpunkt) – Personendaten und Basisrelationen
-- **Korrespondenz** (exemplarisch, 2 Briefe) – manuell aufbereitet?? Oder: erschlossen über [correspSearch](https://correspsearch.net/) bzw. Kalliope
-- **Ausstellungskataloge** (exemplarisch, 2 Kataloge) – manuell aufbereitete Werk- und Ausstellungsbezüge
+- **GND** – Personendaten und Basisrelationen ([Gemeinsame Normdatei, Deutsche Nationalbibliothek](https://www.dnb.de/gnd))
+- **Briefe** – Paula Modersohn-Becker, *Briefe und Tagebuchblätter*, hrsg. von S. D. Gallwitz, 13. Aufl. (Berlin: Kurt Wolff, 1920); benutzt in der Fassung von [Projekt Gutenberg](https://projekt-gutenberg.org/authors/paula-modersohn-becker/books/briefe-und-tagebuchblaetter/)
+- **Ausstellungskatalog** – Yvette Deseyve und Frank Schmidt, Hrsg., *Camille Claudel & Bernhard Hoetger: Emanzipation von Rodin* (München: Hirmer, 2025)
+- **Sammlung** – [Online-Sammlung der Hamburger Kunsthalle](https://online-sammlung.hamburger-kunsthalle.de/)
 
-Die Datenmodellierung folgt zunächst einem Entity-Relationship-Modell, auf dessen Basis die Ontologie-Entscheidung (CIDOC CRM, Version 7.1.3) begründet wird. Modellierung und ER-Diagramme wurden mit [Protégé](https://protege.stanford.edu/) erstellt und liegen in [`ontology/`](./ontology).
+Die Fundstelle jeder Beziehung ist in der Datenbank als Kanteneigenschaft (`provenance`, `evidence`) hinterlegt.
+
+## Datenmodellierung
+
+Die Modellierung folgt den Stufen vom konzeptuellen über das logische zum physischen Modell: Ausgangspunkt ist ein Entity-Relationship-Modell (draw.io), auf dessen Basis die Entscheidung für CIDOC CRM (Version 7.1.3) als Ontologie begründet wird. Die Abbildung auf CIDOC CRM wurde in [Protégé](https://protege.stanford.edu/) modelliert und mit Individuen getestet; der Turtle-Export liegt als [`ontology/marie.ttl`](./ontology/marie.ttl) vor. Aus ihm wird der Erstbestand der Neo4j-Datenbank in [`data/`](./data) erzeugt.
 
 ## Software
 
-| Bereich | Technologie | Installation |
+| Bereich | Technologie | Dokumentation |
 |---|---|---|
-| Datenbank | [Neo4j Aura](https://neo4j.com/cloud/aura/) (Free Tier) | [Anleitung](https://neo4j.com/docs/aura/auradb/getting-started/) |
-?? | API-Schicht | Serverless Functions ([Vercel](https://vercel.com/) / [Netlify](https://www.netlify.com/)) | [Vercel Docs](https://vercel.com/docs) | ??
-| Visualisierung | [Cytoscape.js](https://js.cytoscape.org/) | [Docs](https://js.cytoscape.org/#getting-started) |
-| Datenmodellierung | [Protégé](https://protege.stanford.edu/) | [Download](https://protege.stanford.edu/software.php) |
+| Datenbank | [Neo4j](https://neo4j.com/) (lokal über [Neo4j Desktop](https://neo4j.com/download/)) | [Docs](https://neo4j.com/docs/) |
+| Backend | [Python](https://www.python.org/) 3.13 mit [Flask](https://flask.palletsprojects.com/) 3.1 und dem [Neo4j-Python-Treiber](https://neo4j.com/docs/python-manual/current/) 6.3 | [Flask Docs](https://flask.palletsprojects.com/) |
+| Visualisierung | [Cytoscape.js](https://js.cytoscape.org/) 3.35 | [Docs](https://js.cytoscape.org/#getting-started) |
+| Datenmodellierung | [draw.io](https://www.drawio.com/) (ERM), [Protégé](https://protege.stanford.edu/) (CIDOC CRM 7.1.3) | [Protégé Docs](https://protegewiki.stanford.edu/) |
 
 ## Repository-Struktur
 
 ```
-├── backend/  # API-Funktionen, Cypher-Queries (Queries.md)
-├── data/  # Rohdaten & aufbereitete Datensätze, DataDictionary.md
-├── docs/  # Styleguide, Architektur-Dokumentation, Screenshots
-├── frontend/  # HTML/CSS/JS, Cytoscape.js-Visualisierung
-├── ontology/  # Protégé-Dateien, ER-/Ontologie-Diagramme
-├── poster/  # Poster (PNG/PDF)
-├── thesis/  # Schriftliche Ausarbeitung (PDF)
+├── backend/     # Python: db.py (Verbindung zu Neo4j), app.py (Flask-Anwendung), requirements.txt
+├── data/        # Erstbestand (erstbestand.cypher), abgeleitete Netzwerkkanten, Prüfabfragen, Konvertierungsskript ttl_to_cypher.py
+├── docs/        # Dokumentation, Screenshots
+├── frontend/    # Templates (Jinja2/HTML), CSS, Schriften, Abbildungen, Cytoscape.js-Netzwerkansicht
+├── ontology/    # Protégé-Export der MARIE-Ontologie (marie.ttl), ER-Modell
+├── poster/      # Poster (PDF)
+└── thesis/      # Schriftliche Ausarbeitung (PDF)
 ```
 
 ## Setup
 
-*(wird ergänzt, sobald Backend und Frontend eingerichtet sind)*
+Voraussetzungen: Python ≥ 3.13 und eine Neo4j-Datenbank (z. B. eine lokale Instanz in [Neo4j Desktop](https://neo4j.com/download/)).
+
+**1. Repository klonen und Python-Umgebung einrichten**
 
 ```bash
-# Repository klonen
-git clone https://github.com/<username>/MARIE.git
-cd MARIE
-
-# Umgebungsvariablen einrichten
-cp .env.example .env
-# .env mit eigenen Neo4j-Aura-Zugangsdaten befüllen
+git clone https://github.com/Liztomania/MARIE.git
+cd MARIE/backend
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 ```
+
+**2. Zugangsdaten hinterlegen**
+
+```bash
+cp .env.example .env
+```
+
+Anschließend in `backend/.env` die Zugangsdaten der eigenen Neo4j-Instanz eintragen. Die Datei ist über `.gitignore` von der Versionierung ausgeschlossen.
+
+**3. Datenbank befüllen**
+
+Die Dateien aus `data/` in dieser Reihenfolge ausführen (Neo4j Browser oder `cypher-shell`):
+
+1. `erstbestand.cypher` – Knoten und Kanten aus dem Protégé-Export
+2. `abgeleitete_kanten.cypher` – berechnete Netzwerkkanten (`CONNECTED_WITH`)
+3. optional `pruefung.cypher` – Gegenprüfung des Bestands
+
+Beide Skripte arbeiten mit `MERGE` und können daher gefahrlos mehrfach ausgeführt werden.
+
+**4. Prototyp starten**
+
+```bash
+python db.py     # Verbindungstest
+python app.py
+```
+
+Der Prototyp ist dann unter <http://127.0.0.1:5001> erreichbar.
 
 ## Autorin
 
@@ -76,7 +109,4 @@ Elisabeth Pilhofer – Masterarbeit, betreut von Prof. Dr. phil. Franziska Klems
 
 ## Lizenz und Zitation
 
-*(Lizenz noch final festzulegen – vorgesehen: MIT für den Code, CC-BY für Daten/Dokumentation)*
-
-Zitationsvorschlag (Chicago 17th ed.):
-Pilhofer, Elisabeth. *MARIE – Meeting Artists in Research and Interdisciplinary Education. Eine Netzwerkvisualisierung am Fallbeispiel Paula Modersohn-Becker.* Masterarbeit, Johannes Gutenberg-Universität Mainz, 2027.
+folgt
