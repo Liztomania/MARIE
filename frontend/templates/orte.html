@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titel %}MARIE – Orte {{ name_a }} und {{ name_b }}{% endblock %}
+{% block inhalt %}
+{% include "_kopf_unterseite.html" %}
+
+<main class="netzseite">
+  <div class="netz ausschnitt">
+    <img class="globus globus--ausschnitt" src="{{ url_for('static', filename='img/globus-platzhalter.png') }}" alt="">
+  </div>
+
+  <aside class="info">
+    {% include "_personen_info.html" %}
+    <p class="hinweis hinweis--info">Kartenansicht folgt.</p>
+    {% with aktuell='orte' %}{% include "_ansichten.html" %}{% endwith %}
+  </aside>
+</main>
+{% endblock %}

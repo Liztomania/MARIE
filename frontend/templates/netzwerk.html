@@ -1,33 +1,13 @@
 {% extends "base.html" %}
 {% block titel %}MARIE – Netzwerk {{ name_a }} und {{ name_b }}{% endblock %}
 {% block inhalt %}
-<header class="kopf kopf--netzwerk">
-  <a class="logo logo--klein" href="{{ url_for('start') }}">
-    <img src="{{ url_for('static', filename='img/marie-logo.svg') }}" alt="MARIE – Meeting Artists in Research and Interdisciplinary Education">
-  </a>
-  <a class="knopf knopf--rahmen" href="{{ url_for('verbindungen', person_a=person_a, person_b=person_b) }}">Zurück zur Übersicht</a>
-</header>
+{% include "_kopf_unterseite.html" %}
 
 <main class="netzseite">
   <div id="netz" class="netz" role="img" aria-label="Netzwerk der sechs Personen; {{ name_a }} und {{ name_b }} sind hervorgehoben"></div>
 
   <aside class="info">
-    <dl>
-      <div class="zeile"><dt>Person</dt><dd>{{ name_a }}{% if jahre_a %} <span class="lebensdaten">{{ jahre_a }}</span>{% endif %}</dd></div>
-      <div class="zeile"><dt>Person</dt><dd>{{ name_b }}{% if jahre_b %} <span class="lebensdaten">{{ jahre_b }}</span>{% endif %}</dd></div>
-      <div class="zeile">
-        <dt>Verbindung</dt>
-        <dd>
-          {% if not beziehungen %}
-            Keine Verbindung gefunden.
-          {% elif direkt %}
-            Direkt
-          {% else %}
-            Über {{ zwischen | join(' und ') }}
-          {% endif %}
-        </dd>
-      </div>
-    </dl>
+    {% with zeige_verbindung=True %}{% include "_personen_info.html" %}{% endwith %}
 
     {% for b in beziehungen %}
     <section class="ereignis">
@@ -49,16 +29,13 @@
     </section>
     {% endfor %}
 
-    <p class="weiter">
-      <span class="knopf knopf--aus" aria-disabled="true">Orte ansehen</span>
-      <span class="knopf knopf--aus" aria-disabled="true">Werke ansehen</span>
-    </p>
+    {% with aktuell='netzwerk' %}{% include "_ansichten.html" %}{% endwith %}
   </aside>
 </main>
 
 <script src="{{ url_for('static', filename='js/cytoscape.min.js') }}"></script>
 <script src="{{ url_for('static', filename='js/netz.js') }}"></script>
 <script>
-  marieNetz(document.getElementById("netz"), {{ elemente | tojson }}, { radius: 200 });
+  marieNetz(document.getElementById("netz"), {{ elemente | tojson }}, { schrift: 15 });
 </script>
 {% endblock %}

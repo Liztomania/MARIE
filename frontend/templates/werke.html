@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titel %}MARIE – Werke {{ name_a }} und {{ name_b }}{% endblock %}
+{% block inhalt %}
+{% include "_kopf_unterseite.html" %}
+
+<main class="netzseite">
+  <div class="netz werke werke--gross">
+    <figure>
+      <img src="{{ url_for('static', filename='img/werke/CRW_Plastik_Paula_Modersohn-Becker.jpg') }}" alt="Bronzebüste von Paula Modersohn-Becker auf einem Granitsockel">
+      <figcaption>Clara Rilke-Westhoff: <i>Büste Paula Modersohn-Becker</i></figcaption>
+    </figure>
+    <figure>
+      <img src="{{ url_for('static', filename='img/werke/PMB_Gemaelde_Clara_Rilke-Westhoff.jpg') }}" alt="Gemälde: Clara Rilke-Westhoff in weißem Gewand mit einer roten Rose">
+      <figcaption>Paula Modersohn-Becker: <i>Bildnis Clara Rilke-Westhoff</i></figcaption>
+    </figure>
+  </div>
+
+  <aside class="info">
+    {% include "_personen_info.html" %}
+    <p class="hinweis hinweis--info">Werkansicht folgt.</p>
+    {% with aktuell='werke' %}{% include "_ansichten.html" %}{% endwith %}
+  </aside>
+</main>
+{% endblock %}

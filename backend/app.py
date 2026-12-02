@@ -108,7 +108,8 @@ def netz_elemente(personen, person_a, person_b, beziehungen):
     elemente = []
     for p in personen:
         klasse = "auswahl" if p["id"] in (person_a, person_b) else ""
-        elemente.append({"data": {"id": p["id"], "label": p["label"]}, "classes": klasse})
+        rolle = "a" if p["id"] == person_a else "b" if p["id"] == person_b else ""
+        elemente.append({"data": {"id": p["id"], "label": p["label"], "rolle": rolle}, "classes": klasse})
     gesehen = set()
     for k in run_query(KANTEN):
         paar = frozenset((k["quelle"], k["ziel"]))
@@ -179,6 +180,51 @@ def netzwerk():
         herkunft=HERKUNFT,
         art=ART,
     )
+
+
+def personen_kontext(person_a, person_b):
+    """Prüft die Auswahl; gibt (Fehlerseite, None) oder (None, Namen und Lebensdaten) zurück."""
+    personen = run_query(PERSONEN)
+    fehler = auswahl_pruefen(person_a, person_b, personen)
+    if fehler:
+        return fehler, None
+    namen = {p["id"]: p["label"] for p in personen}
+    jahre = {z["id"]: lebensdaten(z) for z in run_query(LEBEN, {"ids": [person_a, person_b]})}
+    return None, {
+        "person_a": person_a,
+        "person_b": person_b,
+        "name_a": namen.get(person_a, person_a),
+        "name_b": namen.get(person_b, person_b),
+        "jahre_a": jahre.get(person_a, ""),
+        "jahre_b": jahre.get(person_b, ""),
+    }
+
+
+@app.route("/orte")
+def orte():
+    fehler, kontext = personen_kontext(request.args.get("person_a", ""), request.args.get("person_b", ""))
+    return fehler or render_template("orte.html", **kontext)
+
+
+@app.route("/werke")
+def werke():
+    fehler, kontext = personen_kontext(request.args.get("person_a", ""), request.args.get("person_b", ""))
+    return fehler or render_template("werke.html", **kontext)
+
+
+@app.route("/kontakt")
+def kontakt():
+    return render_template("kontakt.html")
+
+
+@app.route("/impressum")
+def impressum():
+    return render_template("impressum.html")
+
+
+@app.route("/datenschutz")
+def datenschutz():
+    return render_template("datenschutz.html")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,18 @@
+<dl>
+  <div class="zeile"><dt>Person</dt><dd>{{ name_a }}{% if jahre_a %} <span class="lebensdaten">{{ jahre_a }}</span>{% endif %}</dd></div>
+  <div class="zeile"><dt>Person</dt><dd>{{ name_b }}{% if jahre_b %} <span class="lebensdaten">{{ jahre_b }}</span>{% endif %}</dd></div>
+  {% if zeige_verbindung %}
+  <div class="zeile">
+    <dt>Verbindung</dt>
+    <dd>
+      {% if not beziehungen %}
+        Keine Verbindung gefunden.
+      {% elif direkt %}
+        Direkt
+      {% else %}
+        Über {{ zwischen | join(' und ') }}
+      {% endif %}
+    </dd>
+  </div>
+  {% endif %}
+</dl>

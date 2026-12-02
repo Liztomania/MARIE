@@ -7,7 +7,23 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/marie.css') }}">
 </head>
 <body>
-  <a class="infoecke" href="https://www.ma-rie.eu/" title="Über MARIE">ⓘ</a>
+  <details class="infobox">
+    <summary class="infoecke" aria-label="Über MARIE">ⓘ</summary>
+    <div class="infotext">
+      <p>MARIE zeigt, wie Künstlerinnen und Künstler miteinander verbunden waren, belegt durch Briefe, Ausstellungen und Literatur. Dies ist ein Prototyp: Er enthält bisher nur wenige, sorgfältig ausgewählte Daten zu sechs Personen rund um Paula Modersohn-Becker.</p>
+    </div>
+  </details>
+
   {% block inhalt %}{% endblock %}
+
+  <footer class="fuss">
+    <nav aria-label="Fußzeile">
+      <a href="{{ url_for('kontakt') }}">Kontakt</a>
+      <a href="{{ url_for('impressum') }}">Impressum</a>
+      <a href="{{ url_for('datenschutz') }}">Datenschutz</a>
+      <a href="https://github.com/Liztomania/MARIE" target="_blank" rel="noopener">Weitere Informationen auf GitHub</a>
+    </nav>
+    <p>© 2026 Elisabeth Pilhofer</p>
+  </footer>
 </body>
 </html>

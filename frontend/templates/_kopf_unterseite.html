@@ -1,0 +1,8 @@
+<header class="kopf kopf--netzwerk">
+  <a class="logo logo--klein" href="{{ url_for('start') }}">
+    <img src="{{ url_for('static', filename='img/marie-logo.svg') }}" alt="MARIE – Meeting Artists in Research and Interdisciplinary Education">
+  </a>
+  {% if person_a and person_b %}
+  <a class="knopf knopf--rahmen" href="{{ url_for('verbindungen', person_a=person_a, person_b=person_b) }}">Zurück zur Übersicht</a>
+  {% endif %}
+</header>

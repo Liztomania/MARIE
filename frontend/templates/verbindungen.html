@@ -19,13 +19,16 @@
     </a>
   </section>
 
-  <section class="panel panel--karte">
+  <section class="panel panel--karte panel--link ausschnitt">
     <h2>Orte</h2>
-    <img class="globus" src="{{ url_for('static', filename='img/globus-platzhalter.png') }}" alt="">
     <p class="hinweis">Kartenansicht folgt.</p>
+    <img class="globus globus--ausschnitt" src="{{ url_for('static', filename='img/globus-platzhalter.png') }}" alt="">
+    <a class="flaechenlink" href="{{ url_for('orte', person_a=person_a, person_b=person_b) }}">
+      <span class="nur-vorlesen">Orte von {{ name_a }} und {{ name_b }} ansehen</span>
+    </a>
   </section>
 
-  <section class="panel panel--werke">
+  <section class="panel panel--werke panel--link">
     <h2>Werke</h2>
     <div class="werke">
       <figure>
@@ -38,12 +41,15 @@
       </figure>
     </div>
     <p class="hinweis">Werkansicht folgt.</p>
+    <a class="flaechenlink" href="{{ url_for('werke', person_a=person_a, person_b=person_b) }}">
+      <span class="nur-vorlesen">Werke zu {{ name_a }} und {{ name_b }} ansehen</span>
+    </a>
   </section>
 </main>
 
 <script src="{{ url_for('static', filename='js/cytoscape.min.js') }}"></script>
 <script src="{{ url_for('static', filename='js/netz.js') }}"></script>
 <script>
-  marieNetz(document.getElementById("netz-vorschau"), {{ elemente | tojson }}, { fest: true, padding: 40, schrift: 12 });
+  marieNetz(document.getElementById("netz-vorschau"), {{ elemente | tojson }}, { fest: true, schrift: 14 });
 </script>
 {% endblock %}

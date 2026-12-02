@@ -1,0 +1,5 @@
+<p class="weiter">
+  {% if aktuell != 'netzwerk' %}<a class="knopf knopf--rahmen" href="{{ url_for('netzwerk', person_a=person_a, person_b=person_b) }}">Netzwerk ansehen</a>{% endif %}
+  {% if aktuell != 'orte' %}<a class="knopf knopf--rahmen" href="{{ url_for('orte', person_a=person_a, person_b=person_b) }}">Orte ansehen</a>{% endif %}
+  {% if aktuell != 'werke' %}<a class="knopf knopf--rahmen" href="{{ url_for('werke', person_a=person_a, person_b=person_b) }}">Werke ansehen</a>{% endif %}
+</p>
