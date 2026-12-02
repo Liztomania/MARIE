@@ -1,1 +1,1 @@
-API-Funktionen, Cypher-Queries
+Python-Backend des MARIE-Prototyps: `db.py` stellt die Verbindung zur Neo4j-Datenbank her (Zugangsdaten in einer lokalen, nicht versionierten `.env`-Datei), `app.py` ist eine Flask-Anwendung, die die Daten per Cypher abfragt und als HTML-Seiten mit Netzwerkansicht (Cytoscape.js) ausliefert.
