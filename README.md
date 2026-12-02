@@ -4,10 +4,6 @@ Visualisierung kunsthistorischer Netzwerke am Fallbeispiel Paula Modersohn-Becke
 
 Dieses Repositorium enthält den funktionalen Prototyp, der im Rahmen einer Masterarbeit im Studiengang *Digitale Methodik in den Geistes- und Kulturwissenschaften* (Hochschule Mainz und Johannes Gutenberg-Universität Mainz) entstanden ist.
 
-
-🔗 Prototyp: (Link folgt noch, Stand Dezember 2026)
-🔗 Landingpage: [ma-rie.eu](https://www.ma-rie.eu/) ([Repository](https://github.com/Liztomania/MARIE-landing))
-
 ### Inhalt
 
 Das Repositorium bildet die Prüfungsleistungen der Masterarbeit ab:
