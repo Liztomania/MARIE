@@ -2,7 +2,7 @@
 
 Netzwerkvisualisierung kunsthistorischer Beziehungen am Fallbeispiel Paula Modersohn-Becker.
 
-Dieses Repositorium enthält den funktionalen Prototyp, der im Rahmen einer Masterarbeit im Studiengang *Digitale Methodik in den Geistes- und Kulturwissenschaften* (Johannes Gutenberg-Universität Mainz) entstanden ist.
+Dieses Repositorium enthält den funktionalen Prototyp, der im Rahmen einer Masterarbeit im Studiengang *Digitale Methodik in den Geistes- und Kulturwissenschaften* (Hochschule Mainz und Johannes Gutenberg-Universität Mainz) entstanden ist.
 
 
 🔗 Prototyp: (Link folgt noch, Stand Dezember 2026)
@@ -109,4 +109,10 @@ Elisabeth Pilhofer – Masterarbeit, betreut von Prof. Dr. phil. Franziska Klems
 
 ## Lizenz und Zitation
 
-folgt
+- **Code** (Python, Templates, CSS, JavaScript, Cypher-Skripte): [GNU Affero General Public License v3.0](./LICENSE) (AGPL-3.0)
+- **Daten, Ontologie und Dokumentation**: [Creative Commons BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de)
+
+Ausgenommen ist Material Dritter, für das die jeweiligen Lizenzen und Rechte gelten: Werkabbildungen in `frontend/static/img/werke/` (auch in den Screenshots), die Schriften Bitter und Montserrat (SIL Open Font License) sowie Cytoscape.js (MIT).
+
+Zitationsvorschlag (Chicago 17th ed.):
+Pilhofer, Elisabeth. „Paula und der Panther in Paris: Entwicklung des Online-Tools MARIE zur Visualisierung kunsthistorischer Netzwerke.“ Masterarbeit, Hochschule Mainz und Johannes Gutenberg-Universität Mainz, 2027.
